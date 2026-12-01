@@ -106,6 +106,13 @@ function tasksFor(row) {
   return cost > 0 && isFinite(cost) ? PLAN_PRICE / cost : null;
 }
 
+function capacityText(value) {
+  if (value === Infinity) return '∞';
+  if (value == null || !isFinite(value)) return '—';
+  if (value < 1) return '<1';
+  return int(value);
+}
+
 function sourceRows() {
   if (!data) return [];
   let rows;
@@ -550,7 +557,7 @@ function showTooltip(row, event) {
     if (row.go_limited_regions) lines.push(['Regions', 'limited']);
   }
   const tasks = tasksFor(row);
-  lines.push(['Tasks per $10', tasks === Infinity ? '∞' : tasks == null ? '—' : int(tasks)]);
+  lines.push(['Tasks per $10', capacityText(tasks)]);
   for (const [key, value] of lines) {
     const line = document.createElement('span');
     line.className = 'tooltip-line';
@@ -671,7 +678,7 @@ function drawTable() {
     const tasks = document.createElement('td');
     tasks.className = 'num';
     const capacity = tasksFor(row);
-    tasks.textContent = capacity === Infinity ? '∞' : capacity == null ? '—' : int(capacity);
+    tasks.textContent = capacityText(capacity);
 
     const hide = document.createElement('td');
     hide.className = 'hide-col';
