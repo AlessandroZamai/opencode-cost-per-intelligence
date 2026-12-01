@@ -225,6 +225,8 @@ def fmt(value):
 
 
 def changes_between(old_rows, new_rows):
+    if not old_rows:
+        return []
     old = {row['slug']: row for row in old_rows}
     new = {row['slug']: row for row in new_rows}
     changes = []
@@ -272,7 +274,13 @@ def write_history(merged, today):
         return False
 
     path = os.path.join(history, f'{today}.json')
-    previous_rows = load(path).get('rows') if os.path.exists(path) else []
+    previous_rows = []
+    if os.path.exists(path):
+        previous_rows = load(path).get('rows') or []
+    elif entries:
+        previous_path = os.path.join(history, f"{entries[-1]['date']}.json")
+        if os.path.exists(previous_path):
+            previous_rows = load(previous_path).get('rows') or []
     with open(path, 'w', encoding='utf-8') as handle:
         json.dump(merged, handle, ensure_ascii=False, separators=(',', ':'))
     entry = {

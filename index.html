@@ -10,6 +10,7 @@
 <meta property="og:description" content="Cost per task and cost per intelligence point on OpenCode Go's $10 plan, against every model Artificial Analysis has scored." />
 <meta name="twitter:card" content="summary" />
 <meta name="theme-color" content="#0c0c0c" />
+<meta name="color-scheme" content="dark" />
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -30,6 +31,7 @@
 </header>
 
 <main>
+  <noscript><p class="load-error">This dashboard needs JavaScript to draw the chart and the table.</p></noscript>
   <section class="stats" aria-label="Summary">
     <div class="stat"><span>Models scored</span><b id="statModels">—</b></div>
     <div class="stat"><span>On Go</span><b id="statGo">—</b></div>
@@ -133,7 +135,7 @@
   </section>
 
   <footer class="site-foot">
-    <p><strong>Method.</strong> Go cost per task = Artificial Analysis cost per task × $10 ÷ the model's monthly Go allowance, assuming the whole allowance goes to that model. Go models are compared on the allowance-based price; AA-provider models sit at AA list price. <em>Original price</em> is AA's measured cost per task at list token prices. The discount toggle scales Go's price by its per-token price relative to AA's list prices, using a 7:2:1 cache-hit : input : output mix; AA's per-task cost is not discounted by AA.</p>
+    <p><strong>Method.</strong> Go cost per task = Artificial Analysis cost per task × $10 ÷ the model's monthly Go allowance, assuming the whole allowance goes to that model. Go models are compared on the allowance-based price; AA-provider models sit at AA list price. <em>Original price</em> is AA's measured cost per task at list token prices; contributor-priced Go variants are converted with the published contributor price ratio. The discount toggle scales Go's price by its per-token price relative to AA's list prices, using a 7:2:1 cache-hit : input : output mix; AA's per-task cost is not discounted by AA.</p>
     <p>Free tiers have no allowance, so their cost is exactly $0. Log axes cannot show zero, so free models get a narrow lane left of the cheapest paid price, separated by a dashed rule. In the combined view, <em>Original price</em> hides the duplicate free-tier row. Contributor-priced Go models appear twice where AA also lists the standard model: AA's list-price run, and Go's contributor variant scored with the same measured Intelligence Index but converted to contributor token prices.</p>
     <p class="sources">Sources: <a href="https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index">AA Intelligence Index</a> · <a href="https://opencode.ai/inference/go/v1/models">OpenCode Go model list</a> · <a href="https://opencode.ai/console/go">Go plan</a>. Static snapshot, rebuilt by a scheduled workflow. Unofficial; not affiliated with OpenCode, SST, or Artificial Analysis. Concept after <a href="https://github.com/xhang1108/opencode-cost-per-intelligence">xhang1108/opencode-cost-per-intelligence</a>.</p>
   </footer>
