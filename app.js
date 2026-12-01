@@ -450,16 +450,31 @@ function drawLabels(svg, rows, dots, bounds, pad, plotW, plotH, W, H) {
   const area = { left: pad.left + 2, right: W - pad.right - 2, top: pad.top + 2, bottom: pad.top + plotH - 2 };
   const placed = [];
   const labeled = new Set();
-  const cands = labelPriority(rows);
+  let cands = labelPriority(rows);
+  if (W < 600) {
+    // One label per model family on a phone; four effort variants of the same
+    // name would cover the plot.
+    const families = new Set();
+    cands = cands.filter((row) => {
+      const family = row.name.replace(/\s*\([^)]*\)\s*$/, '').replace(/\s*·.*$/, '');
+      if (families.has(family)) return false;
+      families.add(family);
+      return true;
+    });
+  }
   MEASURE.font = LABEL_FONT;
-  const limit = W < 600 ? 9 : 18;
-  const secondPass = W < 600 ? 7 : 12;
+  const limit = W < 600 ? 6 : 18;
+  const secondPass = W < 600 ? 5 : 12;
+  const maxTextWidth = W < 600 ? (area.right - area.left) * 0.46 : Infinity;
 
   const attempt = (row, allowDotHits) => {
     if (labeled.has(row.slug)) return false;
     const dot = dots.find((item) => item.row.slug === row.slug);
     if (!dot) return false;
-    const text = shortName(row.label || row.name);
+    let text = shortName(row.label || row.name);
+    while (text.length > 4 && textWidth(text) > maxTextWidth) {
+      text = `${text.slice(0, -2).trimEnd()}…`;
+    }
     const width = textWidth(text) + 10;
     const height = 15;
     const offset = dot.r + 5;

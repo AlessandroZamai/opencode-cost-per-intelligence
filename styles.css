@@ -896,6 +896,14 @@ tr:hover .hide-button,
   .chart-toolbar { align-items: stretch; }
   .chart-toolbar .switch { flex: 1 1 auto; }
   .chart-wrap { height: 380px; margin-inline: -8px; }
+  .chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 6px;
+    padding-bottom: 6px;
+    scrollbar-width: thin;
+  }
+  .chip { flex: 0 0 auto; }
   .table-tools { width: 100%; justify-content: flex-start; }
   .search { width: 100%; max-width: 100%; height: 32px; }
   .key { display: none; }
