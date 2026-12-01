@@ -30,6 +30,7 @@ ALIASES = {
     'muse spark 1.3 contributor': 'Muse Spark 1.3',
     'muse spark 1.2 contributor': 'Muse Spark 1.2',
     'beam free': 'Beam 1.0',
+    'beam contributor': 'Beam 1.0',
     'qwen3.8 flash': 'Qwen3.8-Flash-Next',
     'hy4': 'Tencent Hy4',
 }
@@ -133,7 +134,7 @@ def go_limit(model):
     return float(value) if value is not None else None
 
 
-FREE_IDS = {'beam-free', 'iceman-contributor-free'}
+FREE_IDS = {'beam-free', 'beam-contributor', 'iceman-contributor-free'}
 
 
 def is_free(model):
@@ -318,7 +319,7 @@ def main():
         by_base.setdefault(norm(base_name(model['name'])), []).append(model)
 
     go_models = [m for m in go['data'] if (m.get('go') or {}).get('monthly_usage') is not None
-                 or m.get('id') in ('beam-free', 'iceman-contributor-free')]
+                 or m.get('id') in FREE_IDS]
     matched = {}
     unmatched = []
     for model in go_models:

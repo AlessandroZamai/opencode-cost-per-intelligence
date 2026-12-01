@@ -5,6 +5,28 @@
  "build_date": "2026-12-01",
  "rows": [
   {
+   "name": "Beam 1.0",
+   "label": "Beam 1.0 · Free",
+   "slug": "reflection-beam-go-free",
+   "vendor": "ReflectionAI",
+   "intelligence_index": 17.7,
+   "aa_cost_per_task": 0.2844,
+   "go_model": "Beam Contributor",
+   "go_model_id": "beam-contributor",
+   "go_monthly_limit": null,
+   "go_limited_regions": true,
+   "go_free": true,
+   "go_contributor": true,
+   "go_price_ratio": 0.0,
+   "go_blended_price": 0.0,
+   "aa_blended_price": 0.228,
+   "cost_go": 0.0,
+   "cost_go_discounted": 0.0,
+   "cost_original": 0.0,
+   "output_tps": 424.91,
+   "release_date": "2026-10-16"
+  },
+  {
    "name": "Command A+",
    "label": "Command A+",
    "slug": "command-a-plus",
