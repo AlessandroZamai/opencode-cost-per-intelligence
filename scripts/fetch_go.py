@@ -36,6 +36,10 @@ def main():
     models = body.get('data') or []
     if len(models) < MIN_MODELS:
         sys.exit(f'go: only {len(models)} models returned, expected >= {MIN_MODELS} — refusing to overwrite')
+    # `created` is the API process start time, not model metadata; dropping it
+    # keeps the daily snapshot byte-stable unless something actually changed.
+    for model in models:
+        model.pop('created', None)
     with open(OUT, 'w', encoding='utf-8') as handle:
         json.dump(body, handle, ensure_ascii=False, separators=(',', ':'))
 
