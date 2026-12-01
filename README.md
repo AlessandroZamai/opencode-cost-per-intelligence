@@ -29,7 +29,7 @@ One model at a time: the whole allowance is assumed to go to that model, and unu
 | `data/merged.json` | Joined rows for the site | `scripts/build.py` |
 | `data/history/` | One snapshot per changed build, plus an index of what changed | `scripts/build.py` |
 
-The checked-in AA snapshot is the 2026-11-30 free-tier capture (Intelligence Index v5) published by the reference project below. Add an `AA_API_KEY` repository secret to let the daily refresh update it; without the secret the workflow keeps the existing AA snapshot and still refreshes Go allowances and prices.
+With an `AA_API_KEY` repository secret the daily refresh replaces the AA snapshot; without it the existing snapshot is kept and only Go allowances and prices move. The free AA tier allows 100 requests per rolling 24-hour window (shared by every key in the organisation), and one refresh uses a handful of paginated calls, so the daily job stays well inside it.
 
 The site shows the snapshot date, not the current time. It is a snapshot, not a live feed.
 

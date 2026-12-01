@@ -16,7 +16,7 @@ const PALETTE = {
 };
 
 const state = {
-  filter: 'all',
+  filter: 'go',
   price: 'go',
   discount: true,
   labels: true,
