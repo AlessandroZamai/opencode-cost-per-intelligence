@@ -217,6 +217,7 @@ function renderVendorChips() {
     button.className = 'chip';
     button.dataset.vendor = vendor;
     button.title = `Show or hide ${vendor}`;
+    button.setAttribute('aria-pressed', String(!state.hiddenVendors.has(vendor)));
     const dot = document.createElement('span');
     dot.className = 'chip-dot';
     dot.style.background = vendorColor(vendor);
@@ -226,6 +227,7 @@ function renderVendorChips() {
       if (state.hiddenVendors.has(vendor)) state.hiddenVendors.delete(vendor);
       else state.hiddenVendors.add(vendor);
       button.classList.toggle('is-off', state.hiddenVendors.has(vendor));
+      button.setAttribute('aria-pressed', String(!state.hiddenVendors.has(vendor)));
       renderChart();
       drawTable();
     });
