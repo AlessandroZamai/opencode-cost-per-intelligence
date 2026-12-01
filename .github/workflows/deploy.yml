@@ -28,6 +28,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Stamp asset version
+        run: sed -i "s/__VCS__/${GITHUB_SHA::7}/g" index.html
       - name: Assemble site
         run: |
           mkdir -p _site
