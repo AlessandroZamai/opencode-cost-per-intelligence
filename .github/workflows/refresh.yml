@@ -35,15 +35,6 @@ jobs:
         run: python3 scripts/build.py
       - name: Validate snapshot
         run: python3 scripts/check.py
-      - name: Commit changed data
-        run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data
-          if ! git diff --cached --quiet; then
-            git commit -m "data: refresh snapshot $(date -u +%F)"
-            git push
-          fi
       - name: Assemble site
         run: |
           mkdir -p _site
@@ -56,3 +47,12 @@ jobs:
           path: _site
       - id: deployment
         uses: actions/deploy-pages@v4
+      - name: Commit changed data
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data
+          if ! git diff --cached --quiet; then
+            git commit -m "data: refresh snapshot $(date -u +%F)"
+            git push || echo "data commit skipped: main moved during the refresh"
+          fi

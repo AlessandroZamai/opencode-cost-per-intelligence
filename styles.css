@@ -710,6 +710,13 @@ td.cost { color: var(--ink); font-weight: 500; }
   vertical-align: 1px;
 }
 
+.frontier-mark {
+  color: var(--warm);
+  font-size: 8px;
+  margin-left: 3px;
+  vertical-align: 1px;
+}
+
 .tag {
   display: inline-block;
   margin-left: 6px;

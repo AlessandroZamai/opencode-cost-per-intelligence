@@ -34,7 +34,7 @@
   <noscript><p class="load-error">This dashboard needs JavaScript to draw the chart and the table.</p></noscript>
   <section class="stats" aria-label="Summary">
     <div class="stat"><span>Models scored</span><b id="statModels">—</b></div>
-    <div class="stat"><span>On Go</span><b id="statGo">—</b></div>
+    <div class="stat"><span>Go products</span><b id="statGo">—</b></div>
     <div class="stat"><span>Cheapest Go task</span><b id="statCheap">—</b></div>
     <div class="stat"><span>Smartest on Go</span><b id="statSmart">—</b></div>
     <div class="stat"><span>Plan price</span><b>$10 <small>/ mo</small></b></div>
@@ -111,11 +111,12 @@
       <div class="table-tools">
         <input id="search" class="search" type="search" placeholder="Search models" autocomplete="off" spellcheck="false" aria-label="Search models" />
         <span id="searchCount" class="note"></span>
-        <span class="key">Orange = Pareto frontier</span>
+        <span class="key">◆ Orange = Pareto frontier</span>
       </div>
     </div>
     <div class="table-wrap">
-      <table id="table">
+      <table id="table" aria-label="Models by cost per task">
+
         <thead>
           <tr>
             <th scope="col" data-sort="rank" class="num">#</th>

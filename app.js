@@ -68,13 +68,16 @@ function int(value) {
 }
 
 function shortName(name) {
+  const text = String(name || '')
+    .replace(/\s*·\s*Contributor\s*$/i, '')
+    .replace(/\s+Contributor\s*$/i, '');
   const contributor = /contributor/i.test(name || '') ? ' ·Contrib' : '';
-  const match = /^(.*?)\s*\(([^)]*)\)/.exec(name || '');
-  if (!match) return name + contributor;
+  const match = /^(.*?)\s*\(([^)]*)\)/.exec(text);
+  if (!match) return text + contributor;
   const tag = match[2].split(',')[0].trim();
   return /^(low|medium|high|xhigh|max|non-reasoning)$/i.test(tag)
     ? `${match[1].trim()} ·${tag}${contributor}`
-    : name;
+    : text;
 }
 
 function vendorColor(vendor) {
@@ -641,6 +644,17 @@ function drawTable() {
     const rank = document.createElement('td');
     rank.className = 'num rank';
     rank.textContent = String(index + 1);
+    if (frontierSlugs.has(row.slug)) {
+      const mark = document.createElement('span');
+      mark.className = 'frontier-mark';
+      mark.textContent = '◆';
+      mark.setAttribute('aria-hidden', 'true');
+      mark.title = 'Pareto frontier';
+      const spoken = document.createElement('span');
+      spoken.className = 'sr-only';
+      spoken.textContent = ' Pareto frontier';
+      rank.append(' ', mark, spoken);
+    }
 
     const name = document.createElement('td');
     name.className = 'model';
@@ -690,11 +704,21 @@ function drawTable() {
     hideButton.setAttribute('aria-label', `Hide ${row.name}`);
     hideButton.addEventListener('click', (event) => {
       event.stopPropagation();
+      const nextRow = tr.nextElementSibling || tr.previousElementSibling;
+      const focusSlug = nextRow ? nextRow.dataset.slug : null;
       state.hiddenModels.add(row.slug);
       if (state.selected === row.slug) state.selected = null;
       renderChart();
       drawTable();
       syncHiddenNote();
+      if (focusSlug) {
+        const target = document.querySelector(
+          `#table tbody tr[data-slug="${CSS.escape(focusSlug)}"] .hide-button`
+        );
+        if (target) target.focus();
+      } else {
+        $('search').focus();
+      }
     });
     hide.append(hideButton);
 
@@ -715,13 +739,16 @@ function drawTable() {
 
 function syncHiddenNote() {
   const note = $('hiddenNote');
-  const hidden = state.hiddenModels.size + state.hiddenVendors.size;
+  const hiddenModels = state.hiddenModels.size;
+  const hiddenVendors = state.hiddenVendors.size;
+  const hidden = hiddenModels + hiddenVendors;
   note.hidden = hidden === 0;
   note.replaceChildren();
   if (!hidden) return;
-  note.append(document.createTextNode(
-    `${state.hiddenModels.size} model${state.hiddenModels.size === 1 ? '' : 's'} hidden`
-  ));
+  const parts = [];
+  if (hiddenModels) parts.push(`${hiddenModels} model${hiddenModels === 1 ? '' : 's'}`);
+  if (hiddenVendors) parts.push(`${hiddenVendors} vendor${hiddenVendors === 1 ? '' : 's'}`);
+  note.append(document.createTextNode(`${parts.join(' · ')} hidden`));
   const restore = document.createElement('button');
   restore.type = 'button';
   restore.className = 'ghost';
@@ -771,6 +798,7 @@ function historyLabel(index) {
   label.textContent = latestEntry ? 'Latest' : `Viewing ${entry.date}`;
   label.classList.toggle('is-viewing', !latestEntry);
   $('historyLatest').disabled = latestEntry;
+  $('historyRange').setAttribute('aria-valuetext', entry ? entry.date : '');
   $('historyChanges').textContent = entry && entry.changes && entry.changes.length
     ? entry.changes.join(' · ')
     : '';
@@ -890,13 +918,15 @@ function wireControls() {
       }
       drawTable();
     });
-    th.tabIndex = 0;
-    th.addEventListener('keydown', (event) => {
-      if (event.key === 'Enter' || event.key === ' ') {
-        event.preventDefault();
-        th.click();
-      }
-    });
+    if (th.dataset.sort !== 'rank') {
+      th.tabIndex = 0;
+      th.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          th.click();
+        }
+      });
+    }
   });
   document.querySelectorAll('.switch').forEach((sw) => {
     sw.addEventListener('keydown', (event) => {

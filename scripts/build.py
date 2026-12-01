@@ -133,13 +133,18 @@ def go_limit(model):
     return float(value) if value is not None else None
 
 
+FREE_IDS = {'beam-free', 'iceman-contributor-free'}
+
+
+def is_free(model):
+    return go_limit(model) is None and model.get('id') in FREE_IDS
+
+
 def rows_for_go(go_model, aa_models):
     rows = []
     limit = go_limit(go_model)
     flags = go_model.get('go') or {}
-    free = limit is None and (flags.get('monthly_usage') is None) and go_model.get('id') in {
-        'beam-free', 'iceman-contributor-free'
-    }
+    free = is_free(go_model)
     contributor = bool(flags.get('training'))
     for aa in aa_models:
         ratio, go_blend, aa_blend = price_ratio(go_model, aa)
@@ -331,6 +336,11 @@ def main():
         variants = by_base.get(norm(ALIASES.get(model['name'].lower()) or base_name(model['name'])))
         if not variants:
             continue
+        # A Go model with no allowance and no free tier would produce a row we
+        # cannot price; keep its AA rows instead of failing the build.
+        if not go_limit(model) and not is_free(model):
+            unmatched.append(model['name'])
+            continue
         flags = model.get('go') or {}
         limit = go_limit(model)
         special = bool(flags.get('training')) or limit is None
@@ -342,7 +352,8 @@ def main():
     rows.extend(aa_rows([m for m in scored if m['slug'] not in matched_slugs]))
     rows.sort(key=lambda r: (r['cost_go'] if r.get('cost_go') is not None else r['cost_original']))
 
-    snapshot = min(v for v in (meta.get('aa'), meta.get('go')) if v) if meta else datetime.now(timezone.utc).date().isoformat()
+    stamps = [value for value in (meta.get('aa'), meta.get('go')) if value]
+    snapshot = min(stamps) if stamps else datetime.now(timezone.utc).date().isoformat()
     merged = {
         'intelligence_index_version': aa.get('intelligence_index_version'),
         'plan_price': PLAN_PRICE,
