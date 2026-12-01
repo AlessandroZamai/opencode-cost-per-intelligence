@@ -29,7 +29,7 @@ One model at a time: the whole allowance is assumed to go to that model, and unu
 | `data/merged.json` | Joined rows for the site | `scripts/build.py` |
 | `data/history/` | One snapshot per changed build, plus an index of what changed | `scripts/build.py` |
 
-With an `AA_API_KEY` repository secret the daily refresh replaces the AA snapshot; without it the existing snapshot is kept and only Go allowances and prices move. The free AA tier allows 100 requests per rolling 24-hour window (shared by every key in the organisation), and one refresh uses a handful of paginated calls, so the daily job stays well inside it.
+With an `AA_API_KEY` repository secret each refresh replaces the AA snapshot; without it the existing snapshot is kept and only Go allowances and prices move. The free AA tier allows 100 requests per rolling 24-hour window (shared by every key in the organisation). One refresh costs about four paginated calls, and the 17 daily runs use roughly 68 of the 100.
 
 The site shows the snapshot date, not the current time. It is a snapshot, not a live feed.
 
@@ -48,7 +48,7 @@ python3 -m http.server 8000      # http://localhost:8000
 GitHub Pages via Actions:
 
 - `deploy.yml` publishes the site on every push to `main`.
-- `refresh.yml` runs daily at 03:23 UTC, rebuilds the data, commits it, and deploys.
+- `refresh.yml` runs hourly from 07:23 to 23:23 America/Toronto (expressed as UTC in the cron), rebuilds the data, commits it, and deploys.
 
 Both workflows expect Pages to be configured with **Build and deployment → Source: GitHub Actions**.
 

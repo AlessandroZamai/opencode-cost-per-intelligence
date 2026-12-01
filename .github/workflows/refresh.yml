@@ -2,7 +2,9 @@ name: Refresh data
 
 on:
   schedule:
-    - cron: '23 3 * * *'
+    # Hourly, 07:23–23:23 America/Toronto while on EST (UTC-5). GitHub cron is
+    # UTC, so the window shifts an hour later when EDT starts in March.
+    - cron: '23 0-4,12-23 * * *'
   workflow_dispatch:
 
 permissions:
