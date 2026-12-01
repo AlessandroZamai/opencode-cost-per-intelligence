@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Cost per intelligence">
+  <rect width="32" height="32" rx="7" fill="#0b0b0b"/>
+  <path d="M6 25h6v-6h6v-6h8" fill="none" stroke="#e2a66d" stroke-width="2.4" stroke-linejoin="miter"/>
+  <circle cx="26" cy="13" r="2.6" fill="#e2a66d"/>
+</svg>

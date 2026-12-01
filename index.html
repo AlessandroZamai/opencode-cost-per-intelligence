@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>OpenCode Go × Artificial Analysis — Cost per Intelligence</title>
+<meta name="description" content="Every model Artificial Analysis has scored, priced at OpenCode Go's $10 plan. Cost per task, cost per intelligence point, and the Pareto frontier." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="OpenCode Go × Artificial Analysis" />
+<meta property="og:description" content="Cost per task and cost per intelligence point on OpenCode Go's $10 plan, against every model Artificial Analysis has scored." />
+<meta name="twitter:card" content="summary" />
+<meta name="theme-color" content="#0c0c0c" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="site-head">
+  <div class="eyebrow">
+    <span class="badge">Unofficial</span>
+    <span class="badge">Go $10 / mo</span>
+    <span class="badge">II v<span id="iiVersion">—</span></span>
+    <span class="badge" title="Date of the underlying data snapshot">Snapshot <span id="snapshotDate">—</span></span>
+    <span class="badge" title="Date the site data was last built">Built <span id="buildDate">—</span></span>
+  </div>
+  <h1>OpenCode Go <span class="times">×</span> Artificial Analysis</h1>
+  <p class="lede">What a task actually costs on Go's flat plan, set against the models Artificial Analysis has scored. Cheap isn't the same as good — the frontier shows where it is both.</p>
+</header>
+
+<main>
+  <section class="stats" aria-label="Summary">
+    <div class="stat"><span>Models scored</span><b id="statModels">—</b></div>
+    <div class="stat"><span>On Go</span><b id="statGo">—</b></div>
+    <div class="stat"><span>Cheapest Go task</span><b id="statCheap">—</b></div>
+    <div class="stat"><span>Smartest on Go</span><b id="statSmart">—</b></div>
+    <div class="stat"><span>Plan price</span><b>$10 <small>/ mo</small></b></div>
+  </section>
+
+  <section class="panel" id="historyPanel" hidden>
+    <div class="panel-head">
+      <h2>Snapshot history</h2>
+      <div class="history-controls">
+        <span id="historyLabel" class="badge">Latest</span>
+        <button id="historyLatest" class="ghost" type="button" disabled>Back to latest</button>
+      </div>
+    </div>
+    <input id="historyRange" class="range" type="range" min="0" max="0" step="1" value="0" aria-label="Snapshot date" />
+    <div class="history-meta">
+      <span id="historyFirst">—</span>
+      <span id="historyChanges"></span>
+      <span id="historyLast">—</span>
+    </div>
+  </section>
+
+  <section class="panel" id="chartPanel">
+    <div class="panel-head">
+      <h2>Intelligence vs. cost per task</h2>
+      <div class="controls">
+        <div class="switch" id="priceSwitch" data-count="2" data-index="0" role="group" aria-label="Pricing mode">
+          <span class="switch-thumb" aria-hidden="true"></span>
+          <button type="button" class="switch-opt is-on" data-price="go" aria-pressed="true">Go price</button>
+          <button type="button" class="switch-opt" data-price="original" aria-pressed="false">Original price</button>
+        </div>
+        <div class="switch compact" id="discountSwitch" data-count="2" data-index="0" role="group" aria-label="Go discount">
+          <span class="switch-thumb" aria-hidden="true"></span>
+          <button type="button" class="switch-opt is-on" data-discount="on" aria-pressed="true">With discount</button>
+          <button type="button" class="switch-opt" data-discount="off" aria-pressed="false">No discount</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-toolbar">
+      <div class="switch compact" id="filterSwitch" data-count="3" data-index="0" role="group" aria-label="Model filter">
+        <span class="switch-thumb" aria-hidden="true"></span>
+        <button type="button" class="switch-opt is-on" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="switch-opt" data-filter="go" aria-pressed="false">Go</button>
+        <button type="button" class="switch-opt" data-filter="aa" aria-pressed="false">AA provider</button>
+      </div>
+      <label class="toggle">
+        <input type="checkbox" id="labelsToggle" checked />
+        <span>Labels</span>
+      </label>
+    </div>
+
+    <div class="chart-wrap" id="chartWrap">
+      <svg id="chart" role="img" aria-label="Scatter plot of model intelligence against cost per task"></svg>
+      <div class="tooltip" id="tooltip" role="status" hidden></div>
+      <p class="empty" id="chartEmpty" hidden>No models match this view</p>
+    </div>
+
+    <div class="legend-block">
+      <div class="legend-head">
+        <h3>Vendors</h3>
+        <div class="legend-actions">
+          <button type="button" class="ghost" id="vendorsNone">Hide all</button>
+          <button type="button" class="ghost" id="vendorsAll">Show all</button>
+        </div>
+      </div>
+      <div class="chips" id="vendorChips"></div>
+      <p class="hint" id="chartHint">Dot color = vendor · dot size = output speed · click a dot to pin it</p>
+    </div>
+  </section>
+
+  <section class="panel" id="tablePanel">
+    <div class="panel-head">
+      <h2>Models by cost per task</h2>
+      <div class="table-tools">
+        <input id="search" class="search" type="search" placeholder="Search models" autocomplete="off" spellcheck="false" aria-label="Search models" />
+        <span id="searchCount" class="note"></span>
+        <span class="key">Orange = Pareto frontier</span>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table id="table">
+        <thead>
+          <tr>
+            <th data-sort="rank" class="num">#</th>
+            <th data-sort="name">Model</th>
+            <th data-sort="vendor">Vendor</th>
+            <th data-sort="ii" class="num">Intelligence</th>
+            <th data-sort="cost" class="num" id="costHeader">Cost / task</th>
+            <th data-sort="point" class="num">$ / point</th>
+            <th data-sort="tasks" class="num">Tasks / $10</th>
+            <th class="hide-col"><span class="sr-only">Hide</span></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="note" id="hiddenNote" hidden></p>
+  </section>
+
+  <footer class="site-foot">
+    <p><strong>Method.</strong> Go cost per task = Artificial Analysis cost per task × $10 ÷ the model's monthly Go allowance, assuming the whole allowance goes to that model. Go models are compared on the allowance-based price; AA-provider models sit at AA list price. <em>Original price</em> is AA's measured cost per task at list token prices. The discount toggle scales Go's price by its per-token price relative to AA's list prices, using a 7:2:1 cache-hit : input : output mix; AA's per-task cost is not discounted by AA.</p>
+    <p>Free tiers have no allowance, so their cost is exactly $0. Log axes cannot show zero, so free models get a narrow lane left of the cheapest paid price, separated by a dashed rule. In the combined view, <em>Original price</em> hides the duplicate free-tier row. Contributor-priced Go models appear twice where AA also lists the standard model: AA's list-price run, and Go's contributor variant scored with the same measured Intelligence Index but converted to contributor token prices.</p>
+    <p class="sources">Sources: <a href="https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index">AA Intelligence Index</a> · <a href="https://opencode.ai/inference/go/v1/models">OpenCode Go model list</a> · <a href="https://opencode.ai/console/go">Go plan</a>. Static snapshot, rebuilt by a scheduled workflow. Unofficial; not affiliated with OpenCode, SST, or Artificial Analysis. Concept after <a href="https://github.com/xhang1108/opencode-cost-per-intelligence">xhang1108/opencode-cost-per-intelligence</a>.</p>
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

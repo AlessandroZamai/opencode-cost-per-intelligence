@@ -1,0 +1,357 @@
+#!/usr/bin/env python3
+"""Join Artificial Analysis model scores with OpenCode Go allowances.
+
+Inputs
+  data/aa-models.json   Artificial Analysis free-tier snapshot (see fetch_aa.py)
+  data/go-models.json   OpenCode Go model list (see fetch_go.py)
+
+Outputs
+  data/merged.json      rows for the site, one per scored model variant
+  data/history/*.json   one snapshot per changed build
+  data/history/index.json
+"""
+
+import json
+import os
+import re
+import sys
+from datetime import datetime, timezone
+
+BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA = os.path.join(BASE, 'data')
+PLAN_PRICE = 10.0
+PLAN_NAME = 'Go'
+# Cost per task on AA is measured with a token mix. The same mix is used to
+# translate Go's per-token prices into the discount ratio.
+CACHE, INPUT, OUTPUT = 0.7, 0.2, 0.1
+
+# Go product name -> AA model base name, for models AA lists differently.
+ALIASES = {
+    'muse spark 1.3 contributor': 'Muse Spark 1.3',
+    'muse spark 1.2 contributor': 'Muse Spark 1.2',
+    'beam free': 'Beam 1.0',
+    'qwen3.8 flash': 'Qwen3.8-Flash-Next',
+    'hy4': 'Tencent Hy4',
+}
+
+# Order matters: first match wins.
+VENDOR_RULES = [
+    ('OpenAI', r'^(gpt-|gpt-oss|o\d)'),
+    ('Anthropic', r'^claude'),
+    ('Google', r'^(gemini|gemma)'),
+    ('DeepSeek', r'^deepseek'),
+    ('Zhipu', r'^glm'),
+    ('Alibaba', r'^qwen'),
+    ('Mistral', r'^mistral'),
+    ('xAI', r'^grok'),
+    ('Moonshot', r'^(kimi|k2)'),
+    ('IBM', r'^granite'),
+    ('NVIDIA', r'^nemotron'),
+    ('MiniMax', r'^minimax'),
+    ('Xiaomi', r'^mimo'),
+    ('Cohere', r'^command'),
+    ('LiquidAI', r'^lfm'),
+    ('Tencent', r'^(tencent\s*)?hy\d'),
+    ('StepFun', r'^step'),
+    ('Upstage', r'^solar'),
+    ('Baidu', r'^ernie'),
+    ('ReflectionAI', r'^(beam|reflection)'),
+    ('Muse', r'^muse'),
+    ('Inkling', r'^inkling'),
+    ('LongCat', r'^longcat'),
+]
+VENDOR_EXCEPTIONS = {
+    'quasar-1-2-358b': 'Other',
+    'agnes-2-5-pro-theta': 'Other',
+    'apodex-1-1': 'Other',
+    'ling-3-1-flash-1019': 'Other',
+    'north-mini-code': 'Other',
+}
+
+
+def norm(value):
+    return re.sub(r'[^a-z0-9]+', '', (value or '').lower())
+
+
+def base_name(name):
+    """'GPT-6 Luna (High)' -> 'GPT-6 Luna'; leaves other parentheticals intact."""
+    return re.sub(r'\s*\([^)]*\)\s*$', '', name or '').strip()
+
+
+def vendor_of(name, slug):
+    if slug in VENDOR_EXCEPTIONS:
+        return VENDOR_EXCEPTIONS[slug]
+    for vendor, pattern in VENDOR_RULES:
+        if re.search(pattern, (name or '').lower()):
+            return vendor
+    return 'Other'
+
+
+def load(path, fallback=None):
+    try:
+        with open(path, encoding='utf-8') as handle:
+            return json.load(handle)
+    except FileNotFoundError:
+        if fallback is not None:
+            return fallback
+        raise
+
+
+def blended(prices):
+    cached, inp, out = prices
+    return CACHE * cached + INPUT * inp + OUTPUT * out
+
+
+def price_ratio(go_model, aa_model):
+    """Go's actual token price over the AA list price for the same model."""
+    go_cost = (go_model.get('cost') or {}).get('text') or {}
+    go_in = ((go_cost.get('input') or {}).get('price'))
+    go_out = ((go_cost.get('output') or {}).get('price'))
+    go_cache = (((go_cost.get('input') or {}).get('cache') or {}).get('read'))
+    if go_cache is None:
+        go_cache = go_in
+    aa_prices = aa_model.get('pricing') or {}
+    aa_in = aa_prices.get('price_1m_input_tokens')
+    aa_out = aa_prices.get('price_1m_output_tokens')
+    aa_cache = aa_prices.get('price_1m_cache_hit_tokens')
+    if aa_cache is None:
+        aa_cache = aa_in
+    if None in (go_in, go_out, go_cache, aa_in, aa_out, aa_cache):
+        return None, None, None
+    go_blend = blended((go_cache, go_in, go_out))
+    aa_blend = blended((aa_cache, aa_in, aa_out))
+    if aa_blend <= 0:
+        return None, go_blend, aa_blend
+    return go_blend / aa_blend, go_blend, aa_blend
+
+
+def go_limit(model):
+    usage = ((model.get('go') or {}).get('monthly_usage') or {})
+    value = usage.get(PLAN_NAME.lower())
+    if value is None:
+        value = usage.get('go')
+    return float(value) if value is not None else None
+
+
+def rows_for_go(go_model, aa_models):
+    rows = []
+    limit = go_limit(go_model)
+    flags = go_model.get('go') or {}
+    free = limit is None and (flags.get('monthly_usage') is None) and go_model.get('id') in {
+        'beam-free', 'iceman-contributor-free'
+    }
+    contributor = bool(flags.get('training'))
+    for aa in aa_models:
+        ratio, go_blend, aa_blend = price_ratio(go_model, aa)
+        list_cost = aa['cost_per_task']
+        used = list_cost
+        if contributor and ratio is not None:
+            used = list_cost * ratio
+        row = {
+            'name': aa['name'],
+            'label': aa['name'],
+            'slug': aa['slug'],
+            'vendor': vendor_of(aa['name'], aa['slug']),
+            'intelligence_index': aa['intelligence_index'],
+            'aa_cost_per_task': list_cost,
+            'go_model': go_model['name'],
+            'go_model_id': go_model['id'],
+            'go_monthly_limit': limit,
+            'go_limited_regions': bool(flags.get('limited_regions')),
+            'go_free': free,
+            'go_contributor': contributor,
+            'go_price_ratio': ratio,
+            'go_blended_price': go_blend,
+            'aa_blended_price': aa_blend,
+            'cost_go': None,
+            'cost_go_discounted': None,
+            'cost_original': used,
+            'output_tps': aa.get('median_output_tokens_per_second'),
+            'release_date': aa.get('release_date'),
+        }
+        if free:
+            row['slug'] = f"{aa['slug']}-go-free"
+            row['name'] = aa['name']
+            row['label'] = f"{base_name(aa['name'])} · Free"
+            row['cost_go'] = 0.0
+            row['cost_go_discounted'] = 0.0
+            row['cost_original'] = 0.0
+            row['go_price_ratio'] = 0.0
+        elif contributor:
+            row['slug'] = f"{aa['slug']}-go-contributor"
+            row['label'] = f"{aa['name']} · Contributor"
+        if not free and limit:
+            row['cost_go'] = used * PLAN_PRICE / limit
+            if contributor:
+                row['cost_go_discounted'] = row['cost_go']
+            elif ratio is not None and 0 < ratio <= 1:
+                row['cost_go_discounted'] = row['cost_go'] * ratio
+            else:
+                row['cost_go_discounted'] = row['cost_go']
+        rows.append(row)
+    return rows
+
+
+def aa_rows(aa_models):
+    rows = []
+    for aa in aa_models:
+        rows.append({
+            'name': aa['name'],
+            'label': aa['name'],
+            'slug': aa['slug'],
+            'vendor': vendor_of(aa['name'], aa['slug']),
+            'intelligence_index': aa['intelligence_index'],
+            'aa_cost_per_task': aa['cost_per_task'],
+            'go_model': None,
+            'go_model_id': None,
+            'go_monthly_limit': None,
+            'go_limited_regions': None,
+            'go_free': False,
+            'go_contributor': False,
+            'go_price_ratio': None,
+            'go_blended_price': None,
+            'aa_blended_price': None,
+            'cost_go': None,
+            'cost_go_discounted': None,
+            'cost_original': aa['cost_per_task'],
+            'output_tps': aa.get('median_output_tokens_per_second'),
+            'release_date': aa.get('release_date'),
+        })
+    return rows
+
+
+def fmt(value):
+    return f'{value:g}' if isinstance(value, (int, float)) else 'none'
+
+
+def changes_between(old_rows, new_rows):
+    old = {row['slug']: row for row in old_rows}
+    new = {row['slug']: row for row in new_rows}
+    changes = []
+    added = len(new.keys() - old.keys())
+    removed = len(old.keys() - new.keys())
+    if added:
+        changes.append(f'AA models added: {added}')
+    if removed:
+        changes.append(f'AA models removed: {removed}')
+    for slug, row in new.items():
+        previous = old.get(slug)
+        if not previous:
+            continue
+        if previous.get('go_monthly_limit') != row.get('go_monthly_limit'):
+            changes.append(
+                f"{row['go_model']} limit: {fmt(previous.get('go_monthly_limit'))} → {fmt(row.get('go_monthly_limit'))}"
+            )
+        elif previous.get('cost_go') != row.get('cost_go') and row.get('go_model'):
+            changes.append(f"{row['go_model']} cost changed")
+    return changes
+
+
+def write_history(merged, today):
+    history = os.path.join(DATA, 'history')
+    index_path = os.path.join(history, 'index.json')
+    os.makedirs(history, exist_ok=True)
+    entries = []
+    if os.path.exists(index_path):
+        entries = load(index_path).get('entries') or []
+    latest = entries[-1] if entries else None
+    same = False
+    if latest:
+        latest_path = os.path.join(history, f"{latest['date']}.json")
+        if os.path.exists(latest_path):
+            previous = load(latest_path)
+            same = previous.get('rows') == merged['rows']
+    if same:
+        # Refresh the build stamp in place; keep one entry per day.
+        latest_path = os.path.join(history, f"{latest['date']}.json")
+        previous = load(latest_path)
+        previous['build_date'] = merged['build_date']
+        previous['snapshot_date'] = merged['snapshot_date']
+        with open(latest_path, 'w', encoding='utf-8') as handle:
+            json.dump(previous, handle, ensure_ascii=False, separators=(',', ':'))
+        return False
+
+    path = os.path.join(history, f'{today}.json')
+    previous_rows = load(path).get('rows') if os.path.exists(path) else []
+    with open(path, 'w', encoding='utf-8') as handle:
+        json.dump(merged, handle, ensure_ascii=False, separators=(',', ':'))
+    entry = {
+        'date': today,
+        'snapshot_date': merged['snapshot_date'],
+        'build_date': merged['build_date'],
+        'changes': changes_between(previous_rows, merged['rows']),
+    }
+    entries = [e for e in entries if e['date'] != today] + [entry]
+    entries.sort(key=lambda e: e['date'])
+    with open(index_path, 'w', encoding='utf-8') as handle:
+        json.dump({'entries': entries}, handle, ensure_ascii=False, indent=2)
+    return True
+
+
+def main():
+    aa = load(os.path.join(DATA, 'aa-models.json'))
+    go = load(os.path.join(DATA, 'go-models.json'))
+    meta = load(os.path.join(DATA, 'fetched_at.json'), {})
+
+    scored = [
+        m for m in aa['models']
+        if m.get('intelligence_index') is not None and m.get('cost_per_task') is not None
+    ]
+    if len(scored) < 100:
+        sys.exit(f'aa: only {len(scored)} scored models, refusing to build')
+
+    by_base = {}
+    for model in scored:
+        by_base.setdefault(norm(base_name(model['name'])), []).append(model)
+
+    go_models = [m for m in go['data'] if (m.get('go') or {}).get('monthly_usage') is not None
+                 or m.get('id') in ('beam-free', 'iceman-contributor-free')]
+    matched = {}
+    unmatched = []
+    for model in go_models:
+        name = model['name']
+        key = norm(ALIASES.get(name.lower()) or base_name(name))
+        variants = by_base.get(key)
+        if not variants:
+            unmatched.append(name)
+            continue
+        matched[model['id']] = [v['slug'] for v in variants]
+
+    rows = []
+    matched_slugs = set()
+    for model in go_models:
+        variants = by_base.get(norm(ALIASES.get(model['name'].lower()) or base_name(model['name'])))
+        if not variants:
+            continue
+        flags = model.get('go') or {}
+        limit = go_limit(model)
+        special = bool(flags.get('training')) or limit is None
+        # Contributor and free variants sit beside the AA list-price row, not
+        # instead of it: the same model is sold two ways and both are useful.
+        if not special:
+            matched_slugs.update(v['slug'] for v in variants)
+        rows.extend(rows_for_go(model, variants))
+    rows.extend(aa_rows([m for m in scored if m['slug'] not in matched_slugs]))
+    rows.sort(key=lambda r: (r['cost_go'] if r.get('cost_go') is not None else r['cost_original']))
+
+    snapshot = min(v for v in (meta.get('aa'), meta.get('go')) if v) if meta else datetime.now(timezone.utc).date().isoformat()
+    merged = {
+        'intelligence_index_version': aa.get('intelligence_index_version'),
+        'plan_price': PLAN_PRICE,
+        'snapshot_date': snapshot,
+        'build_date': datetime.now(timezone.utc).date().isoformat(),
+        'rows': rows,
+    }
+    with open(os.path.join(DATA, 'merged.json'), 'w', encoding='utf-8') as handle:
+        json.dump(merged, handle, ensure_ascii=False, indent=1)
+    today = datetime.now(timezone.utc).date().isoformat()
+    changed = write_history(merged, today)
+    go_rows = [r for r in rows if r.get('go_model')]
+    print(f"build: {len(rows)} rows ({len(go_rows)} Go, {len(rows) - len(go_rows)} AA), "
+          f"{len({r['go_model'] for r in go_rows})} Go products, history {'updated' if changed else 'unchanged'}")
+    if unmatched:
+        print('build: Go products without an AA score: ' + ', '.join(unmatched))
+
+
+if __name__ == '__main__':
+    main()
