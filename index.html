@@ -4,10 +4,10 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>OpenCode Go × Artificial Analysis — Cost per Intelligence</title>
-<meta name="description" content="Every model Artificial Analysis has scored, priced at OpenCode Go's $10 plan. Cost per task, cost per intelligence point, and the Pareto frontier." />
+<meta name="description" content="Every model Artificial Analysis has scored, priced at OpenCode Go's $10 plan. Cost per task, cost per intelligence point, LMArena WebDev front-end ratings, and the Pareto frontier." />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="OpenCode Go × Artificial Analysis" />
-<meta property="og:description" content="Cost per task and cost per intelligence point on OpenCode Go's $10 plan, against every model Artificial Analysis has scored." />
+<meta property="og:description" content="Cost per task and cost per intelligence point on OpenCode Go's $10 plan, plus LMArena WebDev front-end ratings for every scored model." />
 <meta name="twitter:card" content="summary" />
 <meta name="theme-color" content="#0c0c0c" />
 <meta name="color-scheme" content="dark" />
@@ -24,10 +24,11 @@
     <span class="badge">Go $10 / mo</span>
     <span class="badge">II v<span id="iiVersion">—</span></span>
     <span class="badge" title="Date of the underlying data snapshot">Snapshot <span id="snapshotDate">—</span></span>
+    <span class="badge" id="webdevBadge" hidden title="Date of the LMArena WebDev leaderboard snapshot">WebDev <span id="webdevDate">—</span></span>
     <span class="badge" title="Date the site data was last built">Built <span id="buildDate">—</span></span>
   </div>
   <h1>OpenCode Go <span class="times">×</span> Artificial Analysis</h1>
-  <p class="lede">What a task actually costs on Go's flat plan, set against the models Artificial Analysis has scored. Cheap isn't the same as good — the frontier shows where it is both.</p>
+  <p class="lede">What a task actually costs on Go's flat plan, set against the models Artificial Analysis has scored. Cheap isn't the same as good — the frontier shows where it is both. Switch to Front-end to rank the same models by LMArena's WebDev arena instead.</p>
 </header>
 
 <main>
@@ -36,7 +37,7 @@
     <div class="stat"><span>Models scored</span><b id="statModels">—</b></div>
     <div class="stat"><span>Go products</span><b id="statGo">—</b></div>
     <div class="stat"><span>Cheapest Go task</span><b id="statCheap">—</b></div>
-    <div class="stat"><span>Smartest on Go</span><b id="statSmart">—</b></div>
+    <div class="stat"><span id="statSmartLabel">Smartest on Go</span><b id="statSmart">—</b></div>
     <div class="stat"><span>Plan price</span><b>$10 <small>/ mo</small></b></div>
   </section>
 
@@ -58,7 +59,7 @@
 
   <section class="panel" id="chartPanel">
     <div class="panel-head">
-      <h2>Intelligence vs. cost per task</h2>
+      <h2 id="chartTitle">Intelligence vs. cost per task</h2>
       <div class="controls">
         <div class="switch" id="priceSwitch" data-count="2" data-index="0" role="group" aria-label="Pricing mode">
           <span class="switch-thumb" aria-hidden="true"></span>
@@ -74,6 +75,11 @@
     </div>
 
     <div class="chart-toolbar">
+      <div class="switch compact" id="scoreSwitch" data-count="2" data-index="0" role="group" aria-label="Score">
+        <span class="switch-thumb" aria-hidden="true"></span>
+        <button type="button" class="switch-opt is-on" data-score="ii" aria-pressed="true">Intelligence</button>
+        <button type="button" class="switch-opt" data-score="webdev" aria-pressed="false">Front-end</button>
+      </div>
       <div class="switch compact" id="filterSwitch" data-count="3" data-index="0" role="group" aria-label="Model filter">
         <span class="switch-thumb" aria-hidden="true"></span>
         <button type="button" class="switch-opt" data-filter="all" aria-pressed="false">All</button>
@@ -107,7 +113,7 @@
 
   <section class="panel" id="tablePanel">
     <div class="panel-head">
-      <h2>Models by cost per task</h2>
+      <h2 id="tableTitle">Models by cost per task</h2>
       <div class="table-tools">
         <input id="search" class="search" type="search" placeholder="Search models" autocomplete="off" spellcheck="false" aria-label="Search models" />
         <span id="searchCount" class="note"></span>
@@ -124,7 +130,7 @@
             <th scope="col" data-sort="vendor">Vendor</th>
             <th scope="col" data-sort="ii" class="num">Intelligence</th>
             <th scope="col" data-sort="cost" class="num" id="costHeader">Cost / task</th>
-            <th scope="col" data-sort="point" class="num">$ / point</th>
+            <th scope="col" data-sort="point" class="num" id="pointHeader">$ / point</th>
             <th scope="col" data-sort="tasks" class="num">Tasks / $10</th>
             <th scope="col" class="hide-col"><span class="sr-only">Hide</span></th>
           </tr>
@@ -138,7 +144,8 @@
   <footer class="site-foot">
     <p><strong>Method.</strong> Go cost per task = Artificial Analysis cost per task × $10 ÷ the model's monthly Go allowance, assuming the whole allowance goes to that model. Go models are compared on the allowance-based price; AA-provider models sit at AA list price. <em>Original price</em> is AA's measured cost per task at list token prices; contributor-priced Go variants are converted with the published contributor price ratio. The discount toggle scales Go's price by its per-token price relative to AA's list prices, using a 7:2:1 cache-hit : input : output mix; AA's per-task cost is not discounted by AA.</p>
     <p>Free tiers have no allowance, so their cost is exactly $0. Log axes cannot show zero, so free models get a narrow lane left of the cheapest paid price, separated by a dashed rule. In the combined view, <em>Original price</em> hides the duplicate free-tier row. Contributor-priced Go models appear twice where AA also lists the standard model: AA's list-price run, and Go's contributor variant scored with the same measured Intelligence Index but converted to contributor token prices.</p>
-    <p class="sources">Sources: <a href="https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index">AA Intelligence Index</a> · <a href="https://opencode.ai/inference/go/v1/models">OpenCode Go model list</a> · <a href="https://opencode.ai/console/go">Go plan</a>. Static snapshot, rebuilt by a scheduled workflow. Unofficial; not affiliated with OpenCode, SST, or Artificial Analysis. Concept after <a href="https://github.com/xhang1108/opencode-cost-per-intelligence">xhang1108/opencode-cost-per-intelligence</a>.</p>
+    <p><strong>Front-end.</strong> The Front-end tab replaces the Intelligence Index with LMArena's WebDev (Code Arena) rating, the mean of its HTML and React ratings where both are published. In that arena, voters compare working web apps built from the same prompt, which is closer to front-end work than a general benchmark. Arena rows are matched by model family and effort; when the arena has no row for that effort, the family's best rating is shown with an asterisk and kept off the frontier. Models without an arena entry drop out of the front-end view.</p>
+    <p class="sources">Sources: <a href="https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index">AA Intelligence Index</a> · <a href="https://opencode.ai/inference/go/v1/models">OpenCode Go model list</a> · <a href="https://opencode.ai/console/go">Go plan</a> · <a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset">LMArena WebDev, CC BY 4.0</a>. Static snapshot, rebuilt by a scheduled workflow. Unofficial; not affiliated with OpenCode, SST, Artificial Analysis, or LMArena. Concept after <a href="https://github.com/xhang1108/opencode-cost-per-intelligence">xhang1108/opencode-cost-per-intelligence</a>.</p>
   </footer>
 </main>
 <script src="app.js?v=__VCS__"></script>

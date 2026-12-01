@@ -17,6 +17,7 @@ const PALETTE = {
 
 const state = {
   filter: 'go',
+  score: 'ii',
   price: 'go',
   discount: true,
   labels: true,
@@ -103,6 +104,14 @@ function costOf(row) {
   return discountOn() && row.cost_go_discounted != null ? row.cost_go_discounted : row.cost_go;
 }
 
+function scoreOf(row) {
+  return state.score === 'webdev' ? row.webdev_rating : row.intelligence_index;
+}
+
+function hasWebdev() {
+  return !!(data && data.rows.some((row) => Number.isFinite(row.webdev_rating)));
+}
+
 function tasksFor(row) {
   const cost = costOf(row);
   if (cost === 0) return Infinity;
@@ -118,10 +127,11 @@ function capacityText(value) {
 
 function sourceRows() {
   if (!data) return [];
-  let rows;
-  if (state.filter === 'go') rows = data.rows.filter((row) => row.go_model);
-  else if (state.filter === 'aa') rows = data.rows.filter((row) => !row.go_model);
-  else rows = data.rows.slice();
+  let rows = state.score === 'webdev'
+    ? data.rows.filter((row) => Number.isFinite(row.webdev_rating))
+    : data.rows.slice();
+  if (state.filter === 'go') rows = rows.filter((row) => row.go_model);
+  else if (state.filter === 'aa') rows = rows.filter((row) => !row.go_model);
   if (state.price === 'original' && state.filter === 'all') {
     rows = rows.filter((row) => !row.go_free);
   }
@@ -148,14 +158,18 @@ function tableRows() {
 
 function pareto(rows) {
   const sorted = rows
-    .filter((row) => isFinite(costOf(row)) && costOf(row) >= 0)
-    .sort((a, b) => costOf(a) - costOf(b) || b.intelligence_index - a.intelligence_index);
+    // A borrowed rating is the family's measurement, not this effort
+    // variant's; keep it off the frontier or the cheapest low-effort row
+    // would inherit the best variant's score.
+    .filter((row) => !(state.score === 'webdev' && row.webdev_borrowed))
+    .filter((row) => isFinite(costOf(row)) && costOf(row) >= 0 && isFinite(scoreOf(row)))
+    .sort((a, b) => costOf(a) - costOf(b) || scoreOf(b) - scoreOf(a));
   const frontier = [];
   let best = -Infinity;
   for (const row of sorted) {
-    if (row.intelligence_index > best) {
+    if (scoreOf(row) > best) {
       frontier.push(row);
-      best = row.intelligence_index;
+      best = scoreOf(row);
     }
   }
   return frontier;
@@ -167,29 +181,87 @@ function updateMeta() {
   $('iiVersion').textContent = data.intelligence_index_version ?? '—';
   $('snapshotDate').textContent = data.snapshot_date || '—';
   $('buildDate').textContent = data.build_date || '—';
+  const badge = $('webdevBadge');
+  badge.hidden = !data.webdev_date;
+  if (data.webdev_date) $('webdevDate').textContent = data.webdev_date;
 }
 
 function updateStats() {
-  const rows = data.rows;
+  const webdev = state.score === 'webdev';
+  // The stat cards describe the lens that is on screen, so they match the
+  // dots and table rows beside them.
+  const rows = webdev ? data.rows.filter((row) => isFinite(row.webdev_rating)) : data.rows;
   $('statModels').textContent = rows.length;
   $('statGo').textContent = new Set(rows.filter((row) => row.go_model).map((row) => row.go_model)).size;
   const paid = rows.filter((row) => row.go_model && row.cost_go_discounted > 0);
   const cheapest = paid.slice().sort((a, b) => a.cost_go_discounted - b.cost_go_discounted)[0];
   $('statCheap').textContent = cheapest ? money(cheapest.cost_go_discounted) : '—';
-  const smartest = rows.filter((row) => row.go_model)
-    .slice().sort((a, b) => b.intelligence_index - a.intelligence_index)[0];
-  $('statSmart').textContent = smartest ? smartest.intelligence_index.toFixed(1) : '—';
+  $('statSmartLabel').textContent = webdev ? 'Best front-end on Go' : 'Smartest on Go';
+  if (webdev) {
+    const rated = rows.filter((row) => row.go_model && isFinite(row.webdev_rating));
+    const measured = rated.filter((row) => !row.webdev_borrowed);
+    const best = (measured.length ? measured : rated)
+      .slice().sort((a, b) => b.webdev_rating - a.webdev_rating)[0];
+    $('statSmart').textContent = best ? num(best.webdev_rating) : '—';
+    $('statSmart').title = best
+      ? `${best.name} · ${best.webdev_model}${best.webdev_borrowed ? ' · family proxy' : ''}`
+      : '';
+  } else {
+    const smartest = rows.filter((row) => row.go_model)
+      .slice().sort((a, b) => b.intelligence_index - a.intelligence_index)[0];
+    $('statSmart').textContent = smartest ? smartest.intelligence_index.toFixed(1) : '—';
+    $('statSmart').title = '';
+  }
 }
 
 /* ---------- controls ---------- */
 
 function setSwitch(sw, index) {
   sw.dataset.index = String(index);
-  sw.querySelectorAll('[data-price], [data-filter], [data-discount]').forEach((button, i) => {
+  sw.querySelectorAll('[data-price], [data-filter], [data-discount], [data-score]').forEach((button, i) => {
     const on = i === index;
     button.classList.toggle('is-on', on);
     button.setAttribute('aria-pressed', String(on));
   });
+}
+
+function syncScore() {
+  const available = hasWebdev();
+  if (!available && state.score === 'webdev') {
+    state.score = 'ii';
+    if (state.sortKey === 'webdev') {
+      state.sortKey = 'point';
+      state.sortAsc = true;
+    }
+  }
+  const sw = $('scoreSwitch');
+  sw.hidden = !available;
+  sw.querySelectorAll('[data-score]').forEach((button) => {
+    button.disabled = !available;
+  });
+  setSwitch(sw, state.score === 'webdev' ? 1 : 0);
+
+  const webdev = state.score === 'webdev';
+  document.body.classList.toggle('score-webdev', webdev);
+  $('chartTitle').textContent = webdev
+    ? 'Front-end rating vs. cost per task'
+    : 'Intelligence vs. cost per task';
+  $('tableTitle').textContent = webdev ? 'Front-end models' : 'Models by cost per task';
+  $('chart').setAttribute('aria-label', webdev
+    ? 'Scatter plot of LMArena WebDev rating against cost per task'
+    : 'Scatter plot of model intelligence against cost per task');
+  $('table').setAttribute('aria-label', webdev
+    ? 'Front-end models by WebDev rating and cost per task'
+    : 'Models by cost per task');
+  const point = $('pointHeader');
+  point.dataset.sort = webdev ? 'webdev' : 'point';
+  point.textContent = webdev ? 'WebDev' : '$ / point';
+  point.title = webdev
+    ? 'LMArena WebDev (Code Arena) rating; HTML and React averaged. * = family proxy for an unmeasured effort'
+    : 'Cost per Intelligence Index point';
+  $('chartHint').textContent = webdev
+    ? 'Dot color = vendor · dot size = output speed · hollow dot = family proxy · click a dot to pin it'
+    : 'Dot color = vendor · dot size = output speed · click a dot to pin it';
 }
 
 function syncControls() {
@@ -274,19 +346,39 @@ function roundRect(ctx, x, y, w, h, r) {
 
 function chartBounds(rows) {
   const all = data.rows.map(costOf).filter((v) => v > 0 && isFinite(v));
-  const ii = data.rows.map((row) => row.intelligence_index).filter(isFinite);
   const lo = Math.min(...all);
   const hi = Math.max(...all);
   const paidLo = Math.pow(10, Math.floor(Math.log10(lo)));
   const hasFree = rows.some((row) => costOf(row) === 0);
   const xLo = hasFree ? paidLo / 10 : paidLo;
+  // Front-end ratings cluster in a narrow band; scale to the score/filter view
+  // (not vendor chips or hidden rows) so the plot stays readable without
+  // jumping every time a chip is toggled.
+  const source = state.score === 'webdev'
+    ? sourceRows().filter((row) => isFinite(row.webdev_rating))
+    : data.rows;
+  const values = source
+    .map((row) => (state.score === 'webdev' ? row.webdev_rating : row.intelligence_index))
+    .filter(isFinite);
+  let yLo = 0;
+  let yHi = 10;
+  let yStep = 10;
+  if (state.score === 'webdev') {
+    yLo = Math.max(0, Math.floor((Math.min(...values) - 30) / 100) * 100);
+    yHi = Math.ceil((Math.max(...values) + 30) / 100) * 100;
+    yStep = yHi - yLo >= 400 ? 100 : 50;
+  } else {
+    yHi = Math.ceil((Math.max(...values) + 4) / 10) * 10;
+  }
   return {
     xLo,
     paidLo,
     hasFree,
     freeX: hasFree ? xLo * Math.sqrt(10) : null,
     xHi: Math.pow(10, Math.ceil(Math.log10(hi))),
-    yHi: Math.ceil((Math.max(...ii) + 4) / 10) * 10
+    yLo,
+    yHi,
+    yStep
   };
 }
 
@@ -302,6 +394,9 @@ function drawChart() {
   while (svg.firstChild) svg.removeChild(svg.firstChild);
 
   $('chartEmpty').hidden = rows.length > 0;
+  $('chartEmpty').textContent = state.score === 'webdev'
+    ? 'No front-end ratings match this view'
+    : 'No models match this view';
   if (!rows.length) return;
 
   const bounds = chartBounds(rows);
@@ -314,13 +409,14 @@ function drawChart() {
     if (value === 0) return pad.left + ((Math.log10(bounds.freeX) - logLo) / (logHi - logLo)) * plotW;
     return pad.left + ((Math.log10(value) - logLo) / (logHi - logLo)) * plotW;
   };
-  const py = (value) => pad.top + plotH - (value / bounds.yHi) * plotH;
+  const py = (value) => pad.top + plotH
+    - ((value - bounds.yLo) / (bounds.yHi - bounds.yLo)) * plotH;
   const baseline = pad.top + plotH;
 
   const tips = svgEl('g', {}, svg);
 
   /* grid + y ticks */
-  for (let tick = 0; tick <= bounds.yHi; tick += 10) {
+  for (let tick = bounds.yLo; tick <= bounds.yHi + 0.01; tick += bounds.yStep) {
     const y = py(tick);
     svgEl('line', {
       x1: pad.left, x2: W - pad.right, y1: y, y2: y, class: tick === 0 ? 'axis' : 'grid'
@@ -366,16 +462,16 @@ function drawChart() {
   const yTitle = svgEl('text', {
     x: pad.left, y: pad.top - 6, class: 'axis-title'
   }, svg);
-  yTitle.textContent = 'INTELLIGENCE INDEX';
+  yTitle.textContent = state.score === 'webdev' ? 'WEBDEV ARENA RATING' : 'INTELLIGENCE INDEX';
 
   /* frontier */
   const frontier = pareto(rows);
   const paidFrontier = frontier.filter((row) => costOf(row) > 0);
   if (paidFrontier.length > 1) {
-    let path = `M ${px(costOf(paidFrontier[0]))} ${py(paidFrontier[0].intelligence_index)}`;
+    let path = `M ${px(costOf(paidFrontier[0]))} ${py(scoreOf(paidFrontier[0]))}`;
     for (let i = 1; i < paidFrontier.length; i += 1) {
       const row = paidFrontier[i];
-      path += ` H ${px(costOf(row))} V ${py(row.intelligence_index)}`;
+      path += ` H ${px(costOf(row))} V ${py(scoreOf(row))}`;
     }
     svgEl('path', { d: path, class: 'frontier', fill: 'none' }, svg);
   }
@@ -385,14 +481,20 @@ function drawChart() {
   const dots = [];
   for (const row of rows) {
     const cx = px(costOf(row));
-    const cy = py(row.intelligence_index);
+    const cy = py(scoreOf(row));
     const speed = row.output_tps || 60;
     const radius = 3.2 + Math.min(3.6, Math.max(0, (speed - 30) / 110));
-    const dot = svgEl('circle', {
+    const proxy = state.score === 'webdev' && row.webdev_borrowed;
+    const attrs = {
       cx, cy, r: radius,
-      fill: vendorColor(row.vendor),
-      class: 'dot' + (row.slug === state.selected ? ' is-selected' : '')
-    }, dotLayer);
+      fill: proxy ? 'none' : vendorColor(row.vendor),
+      class: 'dot' + (proxy ? ' is-proxy' : '') + (row.slug === state.selected ? ' is-selected' : '')
+    };
+    if (proxy) {
+      attrs.stroke = vendorColor(row.vendor);
+      attrs['stroke-width'] = 1.4;
+    }
+    const dot = svgEl('circle', attrs, dotLayer);
     dot.dataset.slug = row.slug;
     dot.addEventListener('pointerenter', (event) => showTooltip(row, event));
     dot.addEventListener('pointermove', (event) => moveTooltip(event));
@@ -432,25 +534,25 @@ function labelPriority(rows) {
   add(rows.find((row) => row.slug === state.selected));
   add(rows.filter((row) => row.go_free)[0]);
   const paid = rows.filter((row) => costOf(row) > 0 && isFinite(costOf(row)));
-  add(paid.slice().sort((a, b) => costOf(a) / a.intelligence_index - costOf(b) / b.intelligence_index)[0]);
-  add(rows.slice().sort((a, b) => b.intelligence_index - a.intelligence_index)[0]);
+  add(paid.slice().sort((a, b) => costOf(a) / scoreOf(a) - costOf(b) / scoreOf(b))[0]);
+  add(rows.slice().sort((a, b) => scoreOf(b) - scoreOf(a))[0]);
   add(paid.slice().sort((a, b) => costOf(a) - costOf(b))[0]);
   add(paid.slice().sort((a, b) => costOf(b) - costOf(a))[0]);
   const frontier = pareto(rows);
   const step = Math.max(1, Math.ceil(frontier.length / 6));
   for (let i = 0; i < frontier.length; i += step) add(frontier[i]);
   add(frontier[frontier.length - 1]);
-  // Vendor leaders and the overall top of the index fill the upper band.
+  // Vendor leaders and the overall top of the scale fill the upper band.
   const leaders = new Map();
   for (const row of rows) {
     const current = leaders.get(row.vendor);
-    if (!current || row.intelligence_index > current.intelligence_index) leaders.set(row.vendor, row);
+    if (!current || scoreOf(row) > scoreOf(current)) leaders.set(row.vendor, row);
   }
   [...leaders.values()]
-    .sort((a, b) => b.intelligence_index - a.intelligence_index)
+    .sort((a, b) => scoreOf(b) - scoreOf(a))
     .slice(0, 6)
     .forEach(add);
-  rows.slice().sort((a, b) => b.intelligence_index - a.intelligence_index)
+  rows.slice().sort((a, b) => scoreOf(b) - scoreOf(a))
     .slice(0, 8)
     .forEach(add);
   return out;
@@ -550,11 +652,33 @@ function showTooltip(row, event) {
   vendor.className = 'tooltip-vendor';
   vendor.textContent = row.vendor;
   tooltip.append(title, vendor);
-  const lines = [
-    ['Intelligence', num(row.intelligence_index)],
-    [state.price === 'go' && row.cost_go != null ? 'Go cost / task' : 'AA cost / task', money(costOf(row))],
-    ['$ / point', money(costOf(row) / row.intelligence_index)]
+  const costLine = [
+    state.price === 'go' && row.cost_go != null ? 'Go cost / task' : 'AA cost / task',
+    money(costOf(row))
   ];
+  let lines;
+  if (state.score === 'webdev') {
+    lines = [['WebDev rating', num(row.webdev_rating) + (row.webdev_borrowed ? '*' : '')]];
+    if (row.webdev_model) {
+      lines.push([
+        'Arena row',
+        row.webdev_model + (row.webdev_borrowed ? ' · family proxy' : '')
+      ]);
+    }
+    if (row.webdev_html != null || row.webdev_react != null) {
+      lines.push([
+        'HTML / React',
+        `${row.webdev_html == null ? '—' : num(row.webdev_html)} / ${row.webdev_react == null ? '—' : num(row.webdev_react)}`
+      ]);
+    }
+    lines.push(['Intelligence', num(row.intelligence_index)], costLine);
+  } else {
+    lines = [
+      ['Intelligence', num(row.intelligence_index)],
+      costLine,
+      ['$ / point', money(costOf(row) / row.intelligence_index)]
+    ];
+  }
   if (row.go_model) {
     lines.push(['Go allowance', row.go_monthly_limit ? `$${int(row.go_monthly_limit)} / mo` : 'free tier']);
     if (row.go_limited_regions) lines.push(['Regions', 'limited']);
@@ -598,6 +722,7 @@ function sortValue(row, key) {
     case 'name': return row.name.toLowerCase();
     case 'vendor': return row.vendor.toLowerCase();
     case 'ii': return row.intelligence_index;
+    case 'webdev': return row.webdev_rating;
     case 'point': return costOf(row) / row.intelligence_index;
     case 'tasks': return tasksFor(row) ?? -1;
     default: return costOf(row);
@@ -610,7 +735,7 @@ function sortedRows() {
   rows.sort((a, b) => {
     const av = sortValue(a, key);
     const bv = sortValue(b, key);
-    if (av === bv) return b.intelligence_index - a.intelligence_index;
+    if (av === bv) return scoreOf(b) - scoreOf(a);
     return (av < bv ? -1 : 1) * (state.sortAsc ? 1 : -1);
   });
   return rows;
@@ -687,7 +812,14 @@ function drawTable() {
 
     const point = document.createElement('td');
     point.className = 'num';
-    point.textContent = money(costOf(row) / row.intelligence_index);
+    if (state.score === 'webdev') {
+      point.textContent = num(row.webdev_rating) + (row.webdev_borrowed ? '*' : '');
+      point.title = row.webdev_borrowed
+        ? `${row.webdev_model} · family proxy (arena has no row for this effort)`
+        : row.webdev_model || '';
+    } else {
+      point.textContent = money(costOf(row) / row.intelligence_index);
+    }
 
     const tasks = document.createElement('td');
     tasks.className = 'num';
@@ -781,6 +913,7 @@ function renderChart() {
 }
 
 function renderAll() {
+  syncScore();
   updateMeta();
   updateStats();
   renderVendorChips();
@@ -878,6 +1011,20 @@ function wireControls() {
     state.filter = button.dataset.filter;
     renderAll();
   });
+  $('scoreSwitch').addEventListener('click', (event) => {
+    const button = event.target.closest('[data-score]');
+    if (!button || button.disabled || button.dataset.score === state.score) return;
+    state.score = button.dataset.score;
+    if (state.score === 'webdev'
+      && (state.sortKey === 'point' || state.sortKey === 'cost' || state.sortKey === 'ii')) {
+      state.sortKey = 'webdev';
+      state.sortAsc = false;
+    } else if (state.score === 'ii' && state.sortKey === 'webdev') {
+      state.sortKey = 'cost';
+      state.sortAsc = true;
+    }
+    renderAll();
+  });
   $('discountSwitch').addEventListener('click', (event) => {
     const button = event.target.closest('[data-discount]');
     if (!button || button.disabled) return;
@@ -914,7 +1061,7 @@ function wireControls() {
       if (state.sortKey === key) state.sortAsc = !state.sortAsc;
       else {
         state.sortKey = key;
-        state.sortAsc = key !== 'ii';
+        state.sortAsc = key !== 'ii' && key !== 'webdev';
       }
       drawTable();
     });

@@ -31,6 +31,8 @@ jobs:
         env:
           AA_API_KEY: ${{ secrets.AA_API_KEY }}
         run: python3 scripts/fetch_aa.py
+      - name: Fetch LMArena WebDev snapshot
+        run: python3 scripts/fetch_webdev.py
       - name: Fetch OpenCode Go allowances
         run: python3 scripts/fetch_go.py
       - name: Build merged snapshot

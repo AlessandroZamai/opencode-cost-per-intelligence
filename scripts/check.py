@@ -35,7 +35,22 @@ def main():
             sys.exit(f"check: {row['slug']} has a negative cost")
         if row.get('go_model') and row.get('cost_go') is None:
             sys.exit(f"check: {row['slug']} is on Go but has no cost_go")
-    print(f"check: {len(rows)} rows, {len(go_rows)} Go, {len({r['go_model'] for r in go_rows})} Go products")
+        rating = row.get('webdev_rating')
+        if rating is not None:
+            # LMArena recalibrates its scale periodically; this is a join
+            # sanity check, not a claim about the expected rating band.
+            if not 800 <= rating <= 2600:
+                sys.exit(f"check: {row['slug']} has an implausible WebDev rating {rating}")
+            if not row.get('webdev_model'):
+                sys.exit(f"check: {row['slug']} has a WebDev rating but no arena model")
+    webdev = [row for row in rows if row.get('webdev_rating') is not None]
+    if data.get('webdev_date'):
+        if len(webdev) < 20:
+            sys.exit(f'check: only {len(webdev)} rows joined WebDev, expected >= 20')
+        if not any(row.get('go_model') for row in webdev):
+            sys.exit('check: no Go row has a WebDev rating')
+    print(f"check: {len(rows)} rows, {len(go_rows)} Go, {len({r['go_model'] for r in go_rows})} Go products, "
+          f"{len(webdev)} WebDev-rated")
 
 
 if __name__ == '__main__':

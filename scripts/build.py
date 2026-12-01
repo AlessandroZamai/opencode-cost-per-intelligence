@@ -136,6 +136,102 @@ def go_limit(model):
 
 FREE_IDS = {'beam-free', 'beam-contributor', 'iceman-contributor-free'}
 
+# LMArena names that differ from AA/Go beyond the effort suffix.
+WEBDEV_ALIASES = {
+    'beam 1.0': 'beam 1.0 501b a23b',
+    'step 5': 'step 5 preview',
+    'deepseek v4.1 flash 1017': 'deepseek-v4.1-flash-20261017',
+    'deepseek v4 pro 0813': 'deepseek-v4-pro',
+    'tencent hy4': 'hy4',
+}
+EFFORTS = {'none', 'minimal', 'low', 'medium', 'high', 'xhigh', 'max',
+           'reasoning', 'non-reasoning', 'thinking'}
+
+
+def paren_tags(name):
+    match = re.search(r'\(([^)]*)\)\s*$', name or '')
+    if not match:
+        return set()
+    return {part.strip().lower() for part in match.group(1).split(',') if part.strip()}
+
+
+def effort_tags(name):
+    return paren_tags(name) & EFFORTS
+
+
+def qualifier_tags(name):
+    return paren_tags(name) - EFFORTS
+
+
+def arena_key(name):
+    return norm(base_name(name))
+
+
+def webdev_key(name):
+    base = base_name(name)
+    return norm(WEBDEV_ALIASES.get(base.lower(), base))
+
+
+def webdev_index(rows):
+    """Group arena rows by model family, then by arena model name."""
+    index = {}
+    for row in rows:
+        if row.get('category') not in ('webdev-html', 'webdev-react', 'webdev', 'overall'):
+            continue
+        family = index.setdefault(arena_key(row['model_name']), {})
+        family.setdefault(row['model_name'], {})[row['category']] = row
+    return index
+
+
+def webdev_rating(categories):
+    parts = [categories[key] for key in ('webdev-html', 'webdev-react') if key in categories]
+    if parts:
+        return sum(part['rating'] for part in parts) / len(parts)
+    for key in ('webdev', 'overall'):
+        if key in categories:
+            return categories[key]['rating']
+    return None
+
+
+def webdev_match(name, index):
+    family = index.get(webdev_key(name))
+    if not family:
+        return None
+    wanted = effort_tags(name)
+    qualifiers = qualifier_tags(name)
+    ranked = sorted(family.items(), key=lambda item: webdev_rating(item[1]) or 0, reverse=True)
+    chosen = None
+    # Keep a version qualifier (`0902`) distinct before falling back to the
+    # family, so a labelled snapshot never displays another snapshot's rating.
+    if qualifiers:
+        chosen = next(
+            ((model, cats) for model, cats in ranked if qualifier_tags(model) == qualifiers),
+            None,
+        )
+    if chosen is None and wanted:
+        chosen = next(
+            ((model, cats) for model, cats in ranked if effort_tags(model) & wanted),
+            None,
+        )
+    if chosen is None:
+        chosen = ranked[0]
+    model, categories = chosen
+    rating = webdev_rating(categories)
+    if rating is None:
+        return None
+    borrowed = bool(wanted) and not (wanted & effort_tags(model))
+    date = next((categories[key].get('leaderboard_publish_date')
+                  for key in ('webdev', 'overall', 'webdev-html', 'webdev-react')
+                  if categories.get(key, {}).get('leaderboard_publish_date')), None)
+    return {
+        'webdev_rating': round(rating, 1),
+        'webdev_model': model,
+        'webdev_borrowed': borrowed,
+        'webdev_html': round(categories['webdev-html']['rating'], 1) if 'webdev-html' in categories else None,
+        'webdev_react': round(categories['webdev-react']['rating'], 1) if 'webdev-react' in categories else None,
+        'webdev_date': date,
+    }
+
 
 def is_free(model):
     return go_limit(model) is None and model.get('id') in FREE_IDS
@@ -252,6 +348,12 @@ def changes_between(old_rows, new_rows):
             )
         elif previous.get('cost_go') != row.get('cost_go') and row.get('go_model'):
             changes.append(f"{row['go_model']} cost changed")
+    webdev = sum(
+        1 for slug, row in new.items()
+        if row.get('webdev_rating') != (old.get(slug) or {}).get('webdev_rating')
+    )
+    if webdev:
+        changes.append(f'WebDev ratings updated: {webdev}')
     return changes
 
 
@@ -281,6 +383,7 @@ def write_history(merged, today):
 
     path = os.path.join(history, f'{today}.json')
     previous_rows = []
+    old_changes = next((entry.get('changes') or [] for entry in entries if entry['date'] == today), [])
     if os.path.exists(path):
         previous_rows = load(path).get('rows') or []
     elif entries:
@@ -293,7 +396,8 @@ def write_history(merged, today):
         'date': today,
         'snapshot_date': merged['snapshot_date'],
         'build_date': merged['build_date'],
-        'changes': changes_between(previous_rows, merged['rows']),
+        # Same-day rebuilds must not drop changes already reported for today.
+        'changes': list(dict.fromkeys(old_changes + changes_between(previous_rows, merged['rows']))),
     }
     entries = [e for e in entries if e['date'] != today] + [entry]
     entries.sort(key=lambda e: e['date'])
@@ -306,6 +410,8 @@ def main():
     aa = load(os.path.join(DATA, 'aa-models.json'))
     go = load(os.path.join(DATA, 'go-models.json'))
     meta = load(os.path.join(DATA, 'fetched_at.json'), {})
+    webdev = load(os.path.join(DATA, 'webdev.json'), {'rows': []})
+    arena = webdev_index(webdev.get('rows') or [])
 
     scored = [
         m for m in aa['models']
@@ -351,15 +457,21 @@ def main():
             matched_slugs.update(v['slug'] for v in variants)
         rows.extend(rows_for_go(model, variants))
     rows.extend(aa_rows([m for m in scored if m['slug'] not in matched_slugs]))
+    for row in rows:
+        match = webdev_match(row['name'], arena)
+        if match:
+            row.update(match)
     rows.sort(key=lambda r: (r['cost_go'] if r.get('cost_go') is not None else r['cost_original']))
 
     stamps = [value for value in (meta.get('aa'), meta.get('go')) if value]
     snapshot = min(stamps) if stamps else datetime.now(timezone.utc).date().isoformat()
+    arena_dates = [row['webdev_date'] for row in rows if row.get('webdev_date')]
     merged = {
         'intelligence_index_version': aa.get('intelligence_index_version'),
         'plan_price': PLAN_PRICE,
         'snapshot_date': snapshot,
         'build_date': datetime.now(timezone.utc).date().isoformat(),
+        'webdev_date': max(arena_dates) if arena_dates else None,
         'rows': rows,
     }
     with open(os.path.join(DATA, 'merged.json'), 'w', encoding='utf-8') as handle:
@@ -367,8 +479,12 @@ def main():
     today = datetime.now(timezone.utc).date().isoformat()
     changed = write_history(merged, today)
     go_rows = [r for r in rows if r.get('go_model')]
+    scored_webdev = [r for r in rows if r.get('webdev_rating') is not None]
+    go_webdev = [r for r in scored_webdev if r.get('go_model')]
     print(f"build: {len(rows)} rows ({len(go_rows)} Go, {len(rows) - len(go_rows)} AA), "
           f"{len({r['go_model'] for r in go_rows})} Go products, history {'updated' if changed else 'unchanged'}")
+    print(f"build: {len(scored_webdev)} rows with a WebDev rating ({len(go_webdev)} Go), "
+          f"arena {merged.get('webdev_date') or '—'}")
     if unmatched:
         print('build: Go products without an AA score: ' + ', '.join(unmatched))
 
