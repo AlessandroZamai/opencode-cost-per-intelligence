@@ -8,6 +8,34 @@
         "AA models added: 1",
         "WebDev ratings updated: 127"
       ]
+    },
+    {
+      "date": "2026-12-02",
+      "snapshot_date": "2026-12-02",
+      "build_date": "2026-12-02",
+      "changes": [
+        "AA models added: 1",
+        "Muse Spark 1.3 Contributor cost changed",
+        "MiMo-V2.6-Flash cost changed",
+        "DeepSeek V4.1 Flash 1017 cost changed",
+        "GPT-6 Luna cost changed",
+        "GLM-5.3 cost changed",
+        "GLM-5.3-Flash cost changed",
+        "Claude Haiku 5.5 cost changed",
+        "Hy4 cost changed",
+        "MiMo-V2.6-Pro cost changed",
+        "Qwen3.8 Flash cost changed",
+        "MiniMax-M3 cost changed",
+        "GPT-5.6 Luna cost changed",
+        "MiniMax M3.1 Flash cost changed",
+        "Kimi K3.1 Pro cost changed",
+        "Kimi K3 cost changed",
+        "Step 5 cost changed",
+        "Grok 4.7 cost changed",
+        "Qwen4 Max cost changed",
+        "Gemini 4 Argon limit: 30 → 15",
+        "Qwen3.8 Max cost changed"
+      ]
     }
   ]
 }
