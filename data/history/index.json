@@ -36,6 +36,15 @@
         "Gemini 4 Argon limit: 30 → 15",
         "Qwen3.8 Max cost changed"
       ]
+    },
+    {
+      "date": "2026-12-03",
+      "snapshot_date": "2026-12-03",
+      "build_date": "2026-12-03",
+      "changes": [
+        "AA models added: 2",
+        "Step 5 cost changed"
+      ]
     }
   ]
 }
