@@ -193,9 +193,11 @@ function updateStats() {
   const rows = webdev ? data.rows.filter((row) => isFinite(row.webdev_rating)) : data.rows;
   $('statModels').textContent = rows.length;
   $('statGo').textContent = new Set(rows.filter((row) => row.go_model).map((row) => row.go_model)).size;
-  const paid = rows.filter((row) => row.go_model && row.cost_go_discounted > 0);
-  const cheapest = paid.slice().sort((a, b) => a.cost_go_discounted - b.cost_go_discounted)[0];
-  $('statCheap').textContent = cheapest ? money(cheapest.cost_go_discounted) : '—';
+  const paid = rows
+    .filter((row) => row.go_model && isFinite(costOf(row)) && costOf(row) > 0)
+    .sort((a, b) => costOf(a) - costOf(b));
+  const cheapest = paid[0];
+  $('statCheap').textContent = cheapest ? money(costOf(cheapest)) : '—';
   $('statSmartLabel').textContent = webdev ? 'Best front-end on Go' : 'Smartest on Go';
   if (webdev) {
     const rated = rows.filter((row) => row.go_model && isFinite(row.webdev_rating));
@@ -344,18 +346,21 @@ function roundRect(ctx, x, y, w, h, r) {
   ctx.closePath();
 }
 
-function chartBounds(rows) {
+function chartBounds() {
+  const view = sourceRows();
   const all = data.rows.map(costOf).filter((v) => v > 0 && isFinite(v));
   const lo = Math.min(...all);
   const hi = Math.max(...all);
   const paidLo = Math.pow(10, Math.floor(Math.log10(lo)));
-  const hasFree = rows.some((row) => costOf(row) === 0);
+  // Use the score/filter view, not the visible rows: toggling a vendor chip
+  // or hiding a model must not add or remove the free decade and shift every
+  // dot sideways.
+  const hasFree = view.some((row) => costOf(row) === 0);
   const xLo = hasFree ? paidLo / 10 : paidLo;
   // Front-end ratings cluster in a narrow band; scale to the score/filter view
-  // (not vendor chips or hidden rows) so the plot stays readable without
-  // jumping every time a chip is toggled.
+  // so the plot stays readable without jumping when a chip is toggled.
   const source = state.score === 'webdev'
-    ? sourceRows().filter((row) => isFinite(row.webdev_rating))
+    ? view.filter((row) => isFinite(row.webdev_rating))
     : data.rows;
   const values = source
     .map((row) => (state.score === 'webdev' ? row.webdev_rating : row.intelligence_index))
@@ -399,7 +404,7 @@ function drawChart() {
     : 'No models match this view';
   if (!rows.length) return;
 
-  const bounds = chartBounds(rows);
+  const bounds = chartBounds();
   const pad = { top: 18, right: 18, bottom: 42, left: 46 };
   const plotW = W - pad.left - pad.right;
   const plotH = H - pad.top - pad.bottom;
@@ -901,7 +906,8 @@ function select(slug, from) {
   drawTable();
   hideTooltip();
   if (state.selected && from === 'chart') {
-    const row = document.querySelector(`#table tbody tr[data-slug="${state.selected}"]`);
+    const row = [...document.querySelectorAll('#table tbody tr')]
+      .find((tr) => tr.dataset.slug === state.selected);
     if (row) row.scrollIntoView({ block: 'nearest' });
   }
 }

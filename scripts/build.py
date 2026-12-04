@@ -134,8 +134,6 @@ def go_limit(model):
     return float(value) if value is not None else None
 
 
-FREE_IDS = {'beam-free', 'beam-contributor', 'iceman-contributor-free'}
-
 # LMArena names that differ from AA/Go beyond the effort suffix.
 WEBDEV_ALIASES = {
     'beam 1.0': 'beam 1.0 501b a23b',
@@ -234,7 +232,39 @@ def webdev_match(name, index):
 
 
 def is_free(model):
-    return go_limit(model) is None and model.get('id') in FREE_IDS
+    """Free means no positive allowance and no per-token price.
+
+    Usage alone is not enough: a paid model can arrive with a missing or empty
+    allowance while its token price is still set, and pricing that at zero
+    would be worse than warning and skipping it.
+    """
+    usage = (model.get('go') or {}).get('monthly_usage')
+    if usage:
+        values = [value for value in usage.values() if value is not None]
+        if any(float(value) != 0 for value in values):
+            return False
+    text = (model.get('cost') or {}).get('text') or {}
+    prices = [(text.get('input') or {}).get('price'),
+              (text.get('output') or {}).get('price')]
+    return all(price == 0 for price in prices)
+
+
+def dedupe_slugs(rows):
+    """Keep both rows when two Go products resolve to the same AA base."""
+    seen = set()
+    for row in rows:
+        if row['slug'] in seen:
+            suffix = norm(row.get('go_model_id') or 'go')
+            candidate = f"{row['slug']}-{suffix}"
+            counter = 2
+            while candidate in seen:
+                candidate = f"{row['slug']}-{suffix}-{counter}"
+                counter += 1
+            print(f"build: duplicate slug {row['slug']} for {row.get('go_model') or row['name']}, "
+                  f'using {candidate}')
+            row['slug'] = candidate
+        seen.add(row['slug'])
+    return rows
 
 
 def rows_for_go(go_model, aa_models):
@@ -424,24 +454,16 @@ def main():
     for model in scored:
         by_base.setdefault(norm(base_name(model['name'])), []).append(model)
 
-    go_models = [m for m in go['data'] if (m.get('go') or {}).get('monthly_usage') is not None
-                 or m.get('id') in FREE_IDS]
-    matched = {}
+    # Keep every listed Go product in the loop so an unpriceable one is
+    # reported by the guard below instead of disappearing silently.
+    go_models = go['data']
     unmatched = []
-    for model in go_models:
-        name = model['name']
-        key = norm(ALIASES.get(name.lower()) or base_name(name))
-        variants = by_base.get(key)
-        if not variants:
-            unmatched.append(name)
-            continue
-        matched[model['id']] = [v['slug'] for v in variants]
-
     rows = []
     matched_slugs = set()
     for model in go_models:
         variants = by_base.get(norm(ALIASES.get(model['name'].lower()) or base_name(model['name'])))
         if not variants:
+            unmatched.append(model['name'])
             continue
         # A Go model with no allowance and no free tier would produce a row we
         # cannot price; keep its AA rows instead of failing the build.
@@ -457,6 +479,7 @@ def main():
             matched_slugs.update(v['slug'] for v in variants)
         rows.extend(rows_for_go(model, variants))
     rows.extend(aa_rows([m for m in scored if m['slug'] not in matched_slugs]))
+    dedupe_slugs(rows)
     for row in rows:
         match = webdev_match(row['name'], arena)
         if match:
