@@ -93,6 +93,15 @@
       "changes": [
         "AA models added: 2"
       ]
+    },
+    {
+      "date": "2026-12-10",
+      "snapshot_date": "2026-12-10",
+      "build_date": "2026-12-10",
+      "changes": [
+        "AA models added: 4",
+        "WebDev ratings updated: 126"
+      ]
     }
   ]
 }
