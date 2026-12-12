@@ -621,7 +621,7 @@
    "name": "Claude Haiku 5.5 (Max)",
    "slug": "claude-haiku-5-5",
    "intelligence_index": 37,
-   "cost_per_task": 0.41,
+   "cost_per_task": 1.87,
    "pricing": {
     "price_1m_input_tokens": 0.1,
     "price_1m_output_tokens": 0.5,
@@ -635,7 +635,7 @@
    "name": "Claude Haiku 5.5 (High)",
    "slug": "claude-haiku-5-5-high",
    "intelligence_index": 30,
-   "cost_per_task": 0.16,
+   "cost_per_task": 0.66,
    "pricing": {
     "price_1m_input_tokens": 0.1,
     "price_1m_output_tokens": 0.5,
@@ -649,7 +649,7 @@
    "name": "Claude Haiku 5.5 (Low)",
    "slug": "claude-haiku-5-5-low",
    "intelligence_index": 19,
-   "cost_per_task": 0.0438,
+   "cost_per_task": 0.12,
    "pricing": {
     "price_1m_input_tokens": 0.1,
     "price_1m_output_tokens": 0.5,
@@ -663,7 +663,7 @@
    "name": "Claude Haiku 5.5 (Medium)",
    "slug": "claude-haiku-5-5-medium",
    "intelligence_index": 25,
-   "cost_per_task": 0.0918,
+   "cost_per_task": 0.34,
    "pricing": {
     "price_1m_input_tokens": 0.1,
     "price_1m_output_tokens": 0.5,
@@ -677,7 +677,7 @@
    "name": "Claude Haiku 5.5 (Xhigh)",
    "slug": "claude-haiku-5-5-xhigh",
    "intelligence_index": 35,
-   "cost_per_task": 0.25,
+   "cost_per_task": 1.09,
    "pricing": {
     "price_1m_input_tokens": 0.1,
     "price_1m_output_tokens": 0.5,
@@ -4135,7 +4135,7 @@
    "name": "GPT-5.6 Luna (Max)",
    "slug": "gpt-5-6-luna",
    "intelligence_index": 24,
-   "cost_per_task": 0.33,
+   "cost_per_task": 0.34,
    "pricing": {
     "price_1m_input_tokens": 0.2,
     "price_1m_output_tokens": 1.2,
@@ -4303,7 +4303,7 @@
    "name": "GPT-5.6 Terra (Max)",
    "slug": "gpt-5-6-terra",
    "intelligence_index": 32,
-   "cost_per_task": 3.73,
+   "cost_per_task": 3.87,
    "pricing": {
     "price_1m_input_tokens": 2,
     "price_1m_output_tokens": 12,
@@ -4541,7 +4541,7 @@
    "name": "GPT-6.1 Sol (Max)",
    "slug": "gpt-6-1-sol",
    "intelligence_index": 55,
-   "cost_per_task": 1.27,
+   "cost_per_task": 1.46,
    "pricing": {
     "price_1m_input_tokens": 2,
     "price_1m_output_tokens": 10,
@@ -4555,7 +4555,7 @@
    "name": "GPT-6.1 Sol (High)",
    "slug": "gpt-6-1-sol-high",
    "intelligence_index": 50,
-   "cost_per_task": 0.59,
+   "cost_per_task": 0.64,
    "pricing": {
     "price_1m_input_tokens": 2,
     "price_1m_output_tokens": 10,
@@ -4569,7 +4569,7 @@
    "name": "GPT-6.1 Sol (Low)",
    "slug": "gpt-6-1-sol-low",
    "intelligence_index": 35,
-   "cost_per_task": 0.16,
+   "cost_per_task": 0.17,
    "pricing": {
     "price_1m_input_tokens": 2,
     "price_1m_output_tokens": 10,
@@ -4583,7 +4583,7 @@
    "name": "GPT-6.1 Sol (Medium)",
    "slug": "gpt-6-1-sol-medium",
    "intelligence_index": 46,
-   "cost_per_task": 0.36,
+   "cost_per_task": 0.38,
    "pricing": {
     "price_1m_input_tokens": 2,
     "price_1m_output_tokens": 10,
@@ -4597,7 +4597,7 @@
    "name": "GPT-6.1 Sol (Xhigh)",
    "slug": "gpt-6-1-sol-xhigh",
    "intelligence_index": 52,
-   "cost_per_task": 0.76,
+   "cost_per_task": 0.85,
    "pricing": {
     "price_1m_input_tokens": 2,
     "price_1m_output_tokens": 10,
@@ -4832,10 +4832,94 @@
    "release_date": "2026-11-17"
   },
   {
+   "name": "GPT-6.3 Astra (Max)",
+   "slug": "gpt-6-3-astra",
+   "intelligence_index": 64,
+   "cost_per_task": 6.13,
+   "pricing": {
+    "price_1m_input_tokens": 8,
+    "price_1m_output_tokens": 40,
+    "price_1m_cache_hit_tokens": 0.4,
+    "price_1m_cache_write_tokens": 10
+   },
+   "median_output_tokens_per_second": null,
+   "release_date": "2026-12-11"
+  },
+  {
+   "name": "GPT-6.3 Astra (High)",
+   "slug": "gpt-6-3-astra-high",
+   "intelligence_index": 61,
+   "cost_per_task": 1.95,
+   "pricing": {
+    "price_1m_input_tokens": 8,
+    "price_1m_output_tokens": 40,
+    "price_1m_cache_hit_tokens": 0.4,
+    "price_1m_cache_write_tokens": 10
+   },
+   "median_output_tokens_per_second": null,
+   "release_date": "2026-12-11"
+  },
+  {
+   "name": "GPT-6.3 Astra (Low)",
+   "slug": "gpt-6-3-astra-low",
+   "intelligence_index": 43,
+   "cost_per_task": 0.39,
+   "pricing": {
+    "price_1m_input_tokens": 8,
+    "price_1m_output_tokens": 40,
+    "price_1m_cache_hit_tokens": 0.4,
+    "price_1m_cache_write_tokens": 10
+   },
+   "median_output_tokens_per_second": null,
+   "release_date": "2026-12-11"
+  },
+  {
+   "name": "GPT-6.3 Astra (Medium)",
+   "slug": "gpt-6-3-astra-medium",
+   "intelligence_index": 57,
+   "cost_per_task": 1.01,
+   "pricing": {
+    "price_1m_input_tokens": 8,
+    "price_1m_output_tokens": 40,
+    "price_1m_cache_hit_tokens": 0.4,
+    "price_1m_cache_write_tokens": 10
+   },
+   "median_output_tokens_per_second": null,
+   "release_date": "2026-12-11"
+  },
+  {
+   "name": "GPT-6.3 Astra (Persistent)",
+   "slug": "gpt-6-3-astra-persistent",
+   "intelligence_index": 63,
+   "cost_per_task": 18.53,
+   "pricing": {
+    "price_1m_input_tokens": 8,
+    "price_1m_output_tokens": 40,
+    "price_1m_cache_hit_tokens": 0.4,
+    "price_1m_cache_write_tokens": 10
+   },
+   "median_output_tokens_per_second": null,
+   "release_date": "2026-12-11"
+  },
+  {
+   "name": "GPT-6.3 Astra (Xhigh)",
+   "slug": "gpt-6-3-astra-xhigh",
+   "intelligence_index": 62,
+   "cost_per_task": 2.74,
+   "pricing": {
+    "price_1m_input_tokens": 8,
+    "price_1m_output_tokens": 40,
+    "price_1m_cache_hit_tokens": 0.4,
+    "price_1m_cache_write_tokens": 10
+   },
+   "median_output_tokens_per_second": null,
+   "release_date": "2026-12-11"
+  },
+  {
    "name": "GPT-6 Astra (Max)",
    "slug": "gpt-6-astra",
    "intelligence_index": 57,
-   "cost_per_task": 6.24,
+   "cost_per_task": 7.09,
    "pricing": {
     "price_1m_input_tokens": 10,
     "price_1m_output_tokens": 50,
@@ -4849,7 +4933,7 @@
    "name": "GPT-6 Astra (High)",
    "slug": "gpt-6-astra-high",
    "intelligence_index": 55,
-   "cost_per_task": 3.24,
+   "cost_per_task": 3.45,
    "pricing": {
     "price_1m_input_tokens": 10,
     "price_1m_output_tokens": 50,
@@ -4863,7 +4947,7 @@
    "name": "GPT-6 Astra (Low)",
    "slug": "gpt-6-astra-low",
    "intelligence_index": 43,
-   "cost_per_task": 1.42,
+   "cost_per_task": 1.54,
    "pricing": {
     "price_1m_input_tokens": 10,
     "price_1m_output_tokens": 50,
@@ -4877,7 +4961,7 @@
    "name": "GPT-6 Astra (Medium)",
    "slug": "gpt-6-astra-medium",
    "intelligence_index": 52,
-   "cost_per_task": 2.73,
+   "cost_per_task": 3,
    "pricing": {
     "price_1m_input_tokens": 10,
     "price_1m_output_tokens": 50,
@@ -4891,7 +4975,7 @@
    "name": "GPT-6 Astra (Xhigh)",
    "slug": "gpt-6-astra-xhigh",
    "intelligence_index": 55,
-   "cost_per_task": 3.66,
+   "cost_per_task": 3.91,
    "pricing": {
     "price_1m_input_tokens": 10,
     "price_1m_output_tokens": 50,
@@ -4905,7 +4989,7 @@
    "name": "GPT-6 Luna (Max)",
    "slug": "gpt-6-luna",
    "intelligence_index": 28,
-   "cost_per_task": 0.15,
+   "cost_per_task": 0.2,
    "pricing": {
     "price_1m_input_tokens": 0.1,
     "price_1m_output_tokens": 0.5,
@@ -4919,7 +5003,7 @@
    "name": "GPT-6 Luna (High)",
    "slug": "gpt-6-luna-high",
    "intelligence_index": 21,
-   "cost_per_task": 0.0729,
+   "cost_per_task": 0.0845,
    "pricing": {
     "price_1m_input_tokens": 0.1,
     "price_1m_output_tokens": 0.5,
@@ -4933,7 +5017,7 @@
    "name": "GPT-6 Luna (Low)",
    "slug": "gpt-6-luna-low",
    "intelligence_index": 10,
-   "cost_per_task": 0.0051,
+   "cost_per_task": 0.0056,
    "pricing": {
     "price_1m_input_tokens": 0.1,
     "price_1m_output_tokens": 0.5,
@@ -4947,7 +5031,7 @@
    "name": "GPT-6 Luna (Medium)",
    "slug": "gpt-6-luna-medium",
    "intelligence_index": 18,
-   "cost_per_task": 0.0422,
+   "cost_per_task": 0.0459,
    "pricing": {
     "price_1m_input_tokens": 0.1,
     "price_1m_output_tokens": 0.5,
@@ -4961,7 +5045,7 @@
    "name": "GPT-6 Luna (Non-reasoning)",
    "slug": "gpt-6-luna-non-reasoning",
    "intelligence_index": 9,
-   "cost_per_task": 0.0714,
+   "cost_per_task": 0.0985,
    "pricing": {
     "price_1m_input_tokens": 0.1,
     "price_1m_output_tokens": 0.5,
@@ -4975,7 +5059,7 @@
    "name": "GPT-6 Luna (Xhigh)",
    "slug": "gpt-6-luna-xhigh",
    "intelligence_index": 23,
-   "cost_per_task": 0.1,
+   "cost_per_task": 0.14,
    "pricing": {
     "price_1m_input_tokens": 0.1,
     "price_1m_output_tokens": 0.5,
@@ -4989,7 +5073,7 @@
    "name": "GPT-6 Sol (Max)",
    "slug": "gpt-6-sol",
    "intelligence_index": 44,
-   "cost_per_task": 2.47,
+   "cost_per_task": 3.28,
    "pricing": {
     "price_1m_input_tokens": 2,
     "price_1m_output_tokens": 10,
@@ -5103,9 +5187,9 @@
    "intelligence_index": null,
    "cost_per_task": null,
    "pricing": {
-    "price_1m_input_tokens": 0.15,
-    "price_1m_output_tokens": 0.6,
-    "price_1m_cache_hit_tokens": 0.15,
+    "price_1m_input_tokens": 0.13,
+    "price_1m_output_tokens": 0.59,
+    "price_1m_cache_hit_tokens": 0.13,
     "price_1m_cache_write_tokens": null
    },
    "median_output_tokens_per_second": null,
@@ -5605,7 +5689,7 @@
    "name": "Grok 4.6 (Xhigh)",
    "slug": "grok-4-6-xhigh",
    "intelligence_index": 31,
-   "cost_per_task": 4.68,
+   "cost_per_task": 6.26,
    "pricing": {
     "price_1m_input_tokens": 2,
     "price_1m_output_tokens": 6,
@@ -5619,7 +5703,7 @@
    "name": "Grok 4.7 (Xhigh)",
    "slug": "grok-4-7",
    "intelligence_index": 35,
-   "cost_per_task": 7.77,
+   "cost_per_task": 12.43,
    "pricing": {
     "price_1m_input_tokens": 2,
     "price_1m_output_tokens": 6,
@@ -5633,7 +5717,7 @@
    "name": "Grok 4.7 (High)",
    "slug": "grok-4-7-high",
    "intelligence_index": 35,
-   "cost_per_task": 6.18,
+   "cost_per_task": 9.39,
    "pricing": {
     "price_1m_input_tokens": 2,
     "price_1m_output_tokens": 6,
@@ -5647,7 +5731,7 @@
    "name": "Grok 4.7 (Low)",
    "slug": "grok-4-7-low",
    "intelligence_index": 31,
-   "cost_per_task": 2.92,
+   "cost_per_task": 3.72,
    "pricing": {
     "price_1m_input_tokens": 2,
     "price_1m_output_tokens": 6,
@@ -8223,7 +8307,7 @@
    "name": "Muse Ember (Max)",
    "slug": "muse-ember",
    "intelligence_index": 36,
-   "cost_per_task": 0.14,
+   "cost_per_task": 0.18,
    "pricing": {
     "price_1m_input_tokens": 0.1,
     "price_1m_output_tokens": 0.5,
@@ -8251,7 +8335,7 @@
    "name": "Muse Ember (Xhigh)",
    "slug": "muse-ember-xhigh",
    "intelligence_index": 34,
-   "cost_per_task": 0.12,
+   "cost_per_task": 0.15,
    "pricing": {
     "price_1m_input_tokens": 0.1,
     "price_1m_output_tokens": 0.5,
@@ -10474,6 +10558,48 @@
    "release_date": "2026-12-04"
   },
   {
+   "name": "Qwen4 35B A3B (High)",
+   "slug": "qwen4-35b-a3b-high",
+   "intelligence_index": 23,
+   "cost_per_task": 0.41,
+   "pricing": {
+    "price_1m_input_tokens": 0.06,
+    "price_1m_output_tokens": 0.36,
+    "price_1m_cache_hit_tokens": 0.003,
+    "price_1m_cache_write_tokens": null
+   },
+   "median_output_tokens_per_second": null,
+   "release_date": "2026-12-04"
+  },
+  {
+   "name": "Qwen4 35B A3B (Low)",
+   "slug": "qwen4-35b-a3b-low",
+   "intelligence_index": 23,
+   "cost_per_task": 0.39,
+   "pricing": {
+    "price_1m_input_tokens": 0.06,
+    "price_1m_output_tokens": 0.36,
+    "price_1m_cache_hit_tokens": 0.003,
+    "price_1m_cache_write_tokens": null
+   },
+   "median_output_tokens_per_second": null,
+   "release_date": "2026-12-04"
+  },
+  {
+   "name": "Qwen4 35B A3B (Non-reasoning)",
+   "slug": "qwen4-35b-a3b-non-reasoning",
+   "intelligence_index": 14,
+   "cost_per_task": 0.65,
+   "pricing": {
+    "price_1m_input_tokens": 0.06,
+    "price_1m_output_tokens": 0.36,
+    "price_1m_cache_hit_tokens": 0.003,
+    "price_1m_cache_write_tokens": null
+   },
+   "median_output_tokens_per_second": null,
+   "release_date": "2026-12-04"
+  },
+  {
    "name": "Qwen4 Max",
    "slug": "qwen4-max",
    "intelligence_index": 43,
@@ -10528,6 +10654,20 @@
    },
    "median_output_tokens_per_second": null,
    "release_date": "2026-10-16"
+  },
+  {
+   "name": "Beam 2.0 (Pre-RL Checkpoint)",
+   "slug": "reflection-beam-2-0-pre-rl-checkpoint",
+   "intelligence_index": 31,
+   "cost_per_task": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null,
+    "price_1m_cache_hit_tokens": null,
+    "price_1m_cache_write_tokens": null
+   },
+   "median_output_tokens_per_second": null,
+   "release_date": "2026-12-11"
   },
   {
    "name": "Reka Flash (Sep '24)",
