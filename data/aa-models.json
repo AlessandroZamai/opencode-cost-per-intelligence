@@ -4473,9 +4473,9 @@
    "intelligence_index": null,
    "cost_per_task": null,
    "pricing": {
-    "price_1m_input_tokens": 0.25,
-    "price_1m_output_tokens": 2,
-    "price_1m_cache_hit_tokens": 0.025,
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null,
+    "price_1m_cache_hit_tokens": null,
     "price_1m_cache_write_tokens": null
    },
    "median_output_tokens_per_second": null,
@@ -4529,9 +4529,9 @@
    "intelligence_index": null,
    "cost_per_task": null,
    "pricing": {
-    "price_1m_input_tokens": 0.05,
-    "price_1m_output_tokens": 0.4,
-    "price_1m_cache_hit_tokens": 0.005,
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null,
+    "price_1m_cache_hit_tokens": null,
     "price_1m_cache_write_tokens": null
    },
    "median_output_tokens_per_second": null,
@@ -9051,9 +9051,9 @@
    "intelligence_index": null,
    "cost_per_task": null,
    "pricing": {
-    "price_1m_input_tokens": 2,
-    "price_1m_output_tokens": 8,
-    "price_1m_cache_hit_tokens": 0.5,
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null,
+    "price_1m_cache_hit_tokens": null,
     "price_1m_cache_write_tokens": null
    },
    "median_output_tokens_per_second": null,
