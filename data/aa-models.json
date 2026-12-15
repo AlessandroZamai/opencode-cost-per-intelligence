@@ -3014,7 +3014,7 @@
   {
    "name": "Gemma 4 12B (Reasoning)",
    "slug": "gemma-4-12b",
-   "intelligence_index": null,
+   "intelligence_index": 3,
    "cost_per_task": null,
    "pricing": {
     "price_1m_input_tokens": null,
