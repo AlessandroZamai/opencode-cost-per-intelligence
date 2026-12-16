@@ -1598,8 +1598,22 @@
    "release_date": "2025-12-01"
   },
   {
-   "name": "DeepSeek V4.1 Flash (Max)",
+   "name": "DeepSeek V4.1 Flash 1214 (Max)",
    "slug": "deepseek-v4-1-flash",
+   "intelligence_index": 41,
+   "cost_per_task": 0.86,
+   "pricing": {
+    "price_1m_input_tokens": 0.3,
+    "price_1m_output_tokens": 1.2,
+    "price_1m_cache_hit_tokens": 0.006,
+    "price_1m_cache_write_tokens": null
+   },
+   "median_output_tokens_per_second": null,
+   "release_date": "2026-12-14"
+  },
+  {
+   "name": "DeepSeek V4.1 Flash (Max)",
+   "slug": "deepseek-v4-1-flash-0910",
    "intelligence_index": null,
    "cost_per_task": null,
    "pricing": {
@@ -3043,9 +3057,9 @@
    "name": "Gemma 4 26B A4B (Reasoning)",
    "slug": "gemma-4-26b-a4b",
    "intelligence_index": 4,
-   "cost_per_task": 0.16,
+   "cost_per_task": 0.15,
    "pricing": {
-    "price_1m_input_tokens": 0.09,
+    "price_1m_input_tokens": 0.08,
     "price_1m_output_tokens": 0.3,
     "price_1m_cache_hit_tokens": 0.05,
     "price_1m_cache_write_tokens": null

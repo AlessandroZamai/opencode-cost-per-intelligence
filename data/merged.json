@@ -1,9 +1,9 @@
 {
  "intelligence_index_version": 5,
  "plan_price": 10.0,
- "snapshot_date": "2026-12-15",
- "build_date": "2026-12-15",
- "webdev_date": "2026-12-13",
+ "snapshot_date": "2026-12-16",
+ "build_date": "2026-12-16",
+ "webdev_date": "2026-12-15",
  "rows": [
   {
    "name": "Beam 1.0",
@@ -29,9 +29,9 @@
    "webdev_rating": 1436.5,
    "webdev_model": "Beam 1.0 501B A23B",
    "webdev_borrowed": false,
-   "webdev_html": 1428.0,
-   "webdev_react": 1445.0,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1428.2,
+   "webdev_react": 1444.9,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Command A+",
@@ -142,12 +142,12 @@
    "cost_original": 0.0056,
    "output_tps": null,
    "release_date": "2026-09-22",
-   "webdev_rating": 1585.5,
+   "webdev_rating": 1586.3,
    "webdev_model": "GPT-6 Luna (Max)",
    "webdev_borrowed": true,
-   "webdev_html": 1591.7,
-   "webdev_react": 1579.4,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1592.3,
+   "webdev_react": 1580.3,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "MiMo-V2.6-Flash",
@@ -173,9 +173,9 @@
    "webdev_rating": 1643.6,
    "webdev_model": "MiMo-V2.6-Flash",
    "webdev_borrowed": false,
-   "webdev_html": 1636.9,
-   "webdev_react": 1650.3,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1637.5,
+   "webdev_react": 1649.7,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "GPT-6 Luna (Medium)",
@@ -198,12 +198,12 @@
    "cost_original": 0.0459,
    "output_tps": null,
    "release_date": "2026-09-22",
-   "webdev_rating": 1585.5,
+   "webdev_rating": 1586.3,
    "webdev_model": "GPT-6 Luna (Max)",
    "webdev_borrowed": true,
-   "webdev_html": 1591.7,
-   "webdev_react": 1579.4,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1592.3,
+   "webdev_react": 1580.3,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Mistral Small 4 (Reasoning)",
@@ -270,12 +270,12 @@
    "cost_original": 0.0845,
    "output_tps": null,
    "release_date": "2026-09-22",
-   "webdev_rating": 1585.5,
+   "webdev_rating": 1586.3,
    "webdev_model": "GPT-6 Luna (Max)",
    "webdev_borrowed": true,
-   "webdev_html": 1591.7,
-   "webdev_react": 1579.4,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1592.3,
+   "webdev_react": 1580.3,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Inkling Small (High)",
@@ -301,9 +301,9 @@
    "webdev_rating": 1396.0,
    "webdev_model": "Inkling-Small",
    "webdev_borrowed": true,
-   "webdev_html": 1395.5,
-   "webdev_react": 1396.6,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1395.6,
+   "webdev_react": 1396.4,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "GPT-6 Luna (Non-reasoning)",
@@ -326,12 +326,12 @@
    "cost_original": 0.0985,
    "output_tps": null,
    "release_date": "2026-09-22",
-   "webdev_rating": 1585.5,
+   "webdev_rating": 1586.3,
    "webdev_model": "GPT-6 Luna (Max)",
    "webdev_borrowed": true,
-   "webdev_html": 1591.7,
-   "webdev_react": 1579.4,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1592.3,
+   "webdev_react": 1580.3,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "GPT-6.1 Terra (Low)",
@@ -354,12 +354,12 @@
    "cost_original": 0.0713,
    "output_tps": null,
    "release_date": "2026-10-26",
-   "webdev_rating": 1709.4,
+   "webdev_rating": 1710.1,
    "webdev_model": "GPT-6.1 Terra (Max)",
    "webdev_borrowed": true,
-   "webdev_html": 1729.5,
-   "webdev_react": 1689.4,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1731.0,
+   "webdev_react": 1689.3,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Muse Ember 1.1 (Max)",
@@ -382,12 +382,12 @@
    "cost_original": 0.0773,
    "output_tps": null,
    "release_date": "2026-12-08",
-   "webdev_rating": 1672.9,
+   "webdev_rating": 1672.5,
    "webdev_model": "Muse Ember 1.1 (Max)",
    "webdev_borrowed": false,
    "webdev_html": 1701.0,
-   "webdev_react": 1644.9,
-   "webdev_date": "2026-12-13"
+   "webdev_react": 1644.0,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "GLM-5.3 (Low)",
@@ -410,12 +410,12 @@
    "cost_original": 1.57,
    "output_tps": null,
    "release_date": "2026-08-18",
-   "webdev_rating": 1621.0,
+   "webdev_rating": 1620.8,
    "webdev_model": "GLM-5.3 (Max)",
    "webdev_borrowed": true,
-   "webdev_html": 1600.6,
-   "webdev_react": 1641.5,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1600.5,
+   "webdev_react": 1641.0,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Claude Haiku 5.5 (Low)",
@@ -438,12 +438,34 @@
    "cost_original": 0.12,
    "output_tps": null,
    "release_date": "2026-10-07",
-   "webdev_rating": 1593.0,
+   "webdev_rating": 1594.2,
    "webdev_model": "Claude Haiku 5.5 (High)",
    "webdev_borrowed": true,
-   "webdev_html": 1567.0,
-   "webdev_react": 1619.1,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1569.9,
+   "webdev_react": 1618.6,
+   "webdev_date": "2026-12-15"
+  },
+  {
+   "name": "DeepSeek V4.1 Flash 1214 (Max)",
+   "label": "DeepSeek V4.1 Flash 1214 (Max)",
+   "slug": "deepseek-v4-1-flash",
+   "vendor": "DeepSeek",
+   "intelligence_index": 41,
+   "aa_cost_per_task": 0.86,
+   "go_model": "DeepSeek V4.1 Flash 1214",
+   "go_model_id": "deepseek-v4.1-flash",
+   "go_monthly_limit": 100.0,
+   "go_limited_regions": false,
+   "go_free": false,
+   "go_contributor": false,
+   "go_price_ratio": 0.5,
+   "go_blended_price": 0.09209999999999999,
+   "aa_blended_price": 0.18419999999999997,
+   "cost_go": 0.086,
+   "cost_go_discounted": 0.043,
+   "cost_original": 0.86,
+   "output_tps": null,
+   "release_date": "2026-12-14"
   },
   {
    "name": "GPT-6 Luna (Xhigh)",
@@ -466,12 +488,12 @@
    "cost_original": 0.14,
    "output_tps": null,
    "release_date": "2026-09-22",
-   "webdev_rating": 1585.5,
+   "webdev_rating": 1586.3,
    "webdev_model": "GPT-6 Luna (Max)",
    "webdev_borrowed": true,
-   "webdev_html": 1591.7,
-   "webdev_react": 1579.4,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1592.3,
+   "webdev_react": 1580.3,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "GLM-5.3-Flash (Max)",
@@ -494,12 +516,12 @@
    "cost_original": 0.58,
    "output_tps": null,
    "release_date": "2026-08-26",
-   "webdev_rating": 1607.8,
+   "webdev_rating": 1607.6,
    "webdev_model": "GLM-5.3-Flash",
    "webdev_borrowed": true,
    "webdev_html": 1583.4,
-   "webdev_react": 1632.3,
-   "webdev_date": "2026-12-13"
+   "webdev_react": 1631.9,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "LFM3-VL-2B",
@@ -566,12 +588,40 @@
    "cost_original": 0.2,
    "output_tps": null,
    "release_date": "2026-09-22",
-   "webdev_rating": 1585.5,
+   "webdev_rating": 1586.3,
    "webdev_model": "GPT-6 Luna (Max)",
    "webdev_borrowed": false,
-   "webdev_html": 1591.7,
-   "webdev_react": 1579.4,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1592.3,
+   "webdev_react": 1580.3,
+   "webdev_date": "2026-12-15"
+  },
+  {
+   "name": "Gemma 4 26B A4B (Reasoning)",
+   "label": "Gemma 4 26B A4B (Reasoning)",
+   "slug": "gemma-4-26b-a4b",
+   "vendor": "Google",
+   "intelligence_index": 4,
+   "aa_cost_per_task": 0.15,
+   "go_model": null,
+   "go_model_id": null,
+   "go_monthly_limit": null,
+   "go_limited_regions": null,
+   "go_free": false,
+   "go_contributor": false,
+   "go_price_ratio": null,
+   "go_blended_price": null,
+   "aa_blended_price": null,
+   "cost_go": null,
+   "cost_go_discounted": null,
+   "cost_original": 0.15,
+   "output_tps": null,
+   "release_date": "2026-04-02",
+   "webdev_rating": 1355.7,
+   "webdev_model": "Gemma 4 26B A4B",
+   "webdev_borrowed": true,
+   "webdev_html": 1363.1,
+   "webdev_react": 1348.3,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Muse Ember (Xhigh)",
@@ -594,12 +644,12 @@
    "cost_original": 0.15,
    "output_tps": null,
    "release_date": "2026-11-09",
-   "webdev_rating": 1590.8,
+   "webdev_rating": 1589.2,
    "webdev_model": "Muse Ember (Max)",
    "webdev_borrowed": true,
-   "webdev_html": 1594.2,
-   "webdev_react": 1587.3,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1590.8,
+   "webdev_react": 1587.6,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Muse Glimmer (High)",
@@ -626,36 +676,8 @@
    "webdev_model": "Muse Glimmer",
    "webdev_borrowed": true,
    "webdev_html": 1363.1,
-   "webdev_react": 1345.4,
-   "webdev_date": "2026-12-13"
-  },
-  {
-   "name": "Gemma 4 26B A4B (Reasoning)",
-   "label": "Gemma 4 26B A4B (Reasoning)",
-   "slug": "gemma-4-26b-a4b",
-   "vendor": "Google",
-   "intelligence_index": 4,
-   "aa_cost_per_task": 0.16,
-   "go_model": null,
-   "go_model_id": null,
-   "go_monthly_limit": null,
-   "go_limited_regions": null,
-   "go_free": false,
-   "go_contributor": false,
-   "go_price_ratio": null,
-   "go_blended_price": null,
-   "aa_blended_price": null,
-   "cost_go": null,
-   "cost_go_discounted": null,
-   "cost_original": 0.16,
-   "output_tps": null,
-   "release_date": "2026-04-02",
-   "webdev_rating": 1355.7,
-   "webdev_model": "Gemma 4 26B A4B",
-   "webdev_borrowed": true,
-   "webdev_html": 1363.0,
-   "webdev_react": 1348.3,
-   "webdev_date": "2026-12-13"
+   "webdev_react": 1345.2,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "GPT-6.1 Sol (Low)",
@@ -678,12 +700,12 @@
    "cost_original": 0.17,
    "output_tps": null,
    "release_date": "2026-09-29",
-   "webdev_rating": 1779.8,
+   "webdev_rating": 1780.3,
    "webdev_model": "GPT-6.1 Sol (Max)",
    "webdev_borrowed": true,
-   "webdev_html": 1800.8,
-   "webdev_react": 1758.9,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1799.7,
+   "webdev_react": 1760.9,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "GPT-6.1 Terra (Medium)",
@@ -706,12 +728,12 @@
    "cost_original": 0.17,
    "output_tps": null,
    "release_date": "2026-10-26",
-   "webdev_rating": 1709.4,
+   "webdev_rating": 1710.1,
    "webdev_model": "GPT-6.1 Terra (Max)",
    "webdev_borrowed": true,
-   "webdev_html": 1729.5,
-   "webdev_react": 1689.4,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1731.0,
+   "webdev_react": 1689.3,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "LFM3-1.7B",
@@ -756,12 +778,12 @@
    "cost_original": 1.03,
    "output_tps": null,
    "release_date": "2026-11-03",
-   "webdev_rating": 1661.3,
+   "webdev_rating": 1659.1,
    "webdev_model": "Hy4",
    "webdev_borrowed": false,
-   "webdev_html": 1655.7,
-   "webdev_react": 1666.9,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1653.2,
+   "webdev_react": 1665.0,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "MiMo-V2.6-Pro",
@@ -784,12 +806,12 @@
    "cost_original": 0.26,
    "output_tps": null,
    "release_date": "2026-09-21",
-   "webdev_rating": 1632.8,
+   "webdev_rating": 1633.4,
    "webdev_model": "MiMo-V2.6-Pro",
    "webdev_borrowed": false,
-   "webdev_html": 1625.7,
-   "webdev_react": 1639.9,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1626.8,
+   "webdev_react": 1640.1,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "GPT-6.2 Sol (Low)",
@@ -812,12 +834,12 @@
    "cost_original": 0.18,
    "output_tps": null,
    "release_date": "2026-11-17",
-   "webdev_rating": 1799.4,
+   "webdev_rating": 1801.1,
    "webdev_model": "GPT-6.2 Sol (Max)",
    "webdev_borrowed": true,
-   "webdev_html": 1833.3,
-   "webdev_react": 1765.4,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1835.0,
+   "webdev_react": 1767.1,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Muse Ember (Max)",
@@ -840,12 +862,12 @@
    "cost_original": 0.18,
    "output_tps": null,
    "release_date": "2026-11-09",
-   "webdev_rating": 1590.8,
+   "webdev_rating": 1589.2,
    "webdev_model": "Muse Ember (Max)",
    "webdev_borrowed": false,
-   "webdev_html": 1594.2,
-   "webdev_react": 1587.3,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1590.8,
+   "webdev_react": 1587.6,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Qwen3.8-Flash-Next",
@@ -868,12 +890,12 @@
    "cost_original": 0.57,
    "output_tps": null,
    "release_date": "2026-08-26",
-   "webdev_rating": 1625.1,
+   "webdev_rating": 1625.4,
    "webdev_model": "Qwen3.8-Flash-Next",
    "webdev_borrowed": false,
-   "webdev_html": 1596.3,
-   "webdev_react": 1653.9,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1596.7,
+   "webdev_react": 1654.1,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Inkling Small",
@@ -899,9 +921,9 @@
    "webdev_rating": 1396.0,
    "webdev_model": "Inkling-Small",
    "webdev_borrowed": false,
-   "webdev_html": 1395.5,
-   "webdev_react": 1396.6,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1395.6,
+   "webdev_react": 1396.4,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Gemini 3.1 Flash-Lite",
@@ -946,12 +968,12 @@
    "cost_original": 1.29,
    "output_tps": null,
    "release_date": "2026-06-01",
-   "webdev_rating": 1469.9,
+   "webdev_rating": 1470.0,
    "webdev_model": "MiniMax-M3",
    "webdev_borrowed": false,
    "webdev_html": 1461.0,
-   "webdev_react": 1478.7,
-   "webdev_date": "2026-12-13"
+   "webdev_react": 1478.9,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "GPT-5.6 Luna (Max)",
@@ -977,9 +999,9 @@
    "webdev_rating": 1515.3,
    "webdev_model": "GPT-5.6 Luna (xHigh, Codex Harness)",
    "webdev_borrowed": true,
-   "webdev_html": 1522.7,
-   "webdev_react": 1508.0,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1522.5,
+   "webdev_react": 1508.1,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Claude Haiku 5.5 (Medium)",
@@ -1002,12 +1024,12 @@
    "cost_original": 0.34,
    "output_tps": null,
    "release_date": "2026-10-07",
-   "webdev_rating": 1593.0,
+   "webdev_rating": 1594.2,
    "webdev_model": "Claude Haiku 5.5 (High)",
    "webdev_borrowed": true,
-   "webdev_html": 1567.0,
-   "webdev_react": 1619.1,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1569.9,
+   "webdev_react": 1618.6,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "GPT-6.1 Terra (Non-reasoning)",
@@ -1030,12 +1052,12 @@
    "cost_original": 0.23,
    "output_tps": null,
    "release_date": "2026-10-26",
-   "webdev_rating": 1709.4,
+   "webdev_rating": 1710.1,
    "webdev_model": "GPT-6.1 Terra (Max)",
    "webdev_borrowed": true,
-   "webdev_html": 1729.5,
-   "webdev_react": 1689.4,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1731.0,
+   "webdev_react": 1689.3,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Nemotron 3.5 Lightning",
@@ -1080,12 +1102,12 @@
    "cost_original": 0.49,
    "output_tps": null,
    "release_date": "2026-10-19",
-   "webdev_rating": 1574.4,
+   "webdev_rating": 1574.3,
    "webdev_model": "MiniMax-M3.1-Flash",
    "webdev_borrowed": false,
-   "webdev_html": 1547.6,
-   "webdev_react": 1601.3,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1548.0,
+   "webdev_react": 1600.7,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Step 5",
@@ -1108,12 +1130,12 @@
    "cost_original": 1.48,
    "output_tps": null,
    "release_date": "2026-11-30",
-   "webdev_rating": 1570.6,
+   "webdev_rating": 1571.4,
    "webdev_model": "Step 5 Preview (High)",
    "webdev_borrowed": false,
-   "webdev_html": 1548.5,
-   "webdev_react": 1592.6,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1549.0,
+   "webdev_react": 1593.8,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "GLM-5.3 (Max)",
@@ -1136,12 +1158,12 @@
    "cost_original": 5.01,
    "output_tps": null,
    "release_date": "2026-08-18",
-   "webdev_rating": 1621.0,
+   "webdev_rating": 1620.8,
    "webdev_model": "GLM-5.3 (Max)",
    "webdev_borrowed": false,
-   "webdev_html": 1600.6,
-   "webdev_react": 1641.5,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1600.5,
+   "webdev_react": 1641.0,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "GPT-6.1 Terra (High)",
@@ -1164,12 +1186,12 @@
    "cost_original": 0.26,
    "output_tps": null,
    "release_date": "2026-10-26",
-   "webdev_rating": 1709.4,
+   "webdev_rating": 1710.1,
    "webdev_model": "GPT-6.1 Terra (Max)",
    "webdev_borrowed": true,
-   "webdev_html": 1729.5,
-   "webdev_react": 1689.4,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1731.0,
+   "webdev_react": 1689.3,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Beam 1.0",
@@ -1195,9 +1217,9 @@
    "webdev_rating": 1436.5,
    "webdev_model": "Beam 1.0 501B A23B",
    "webdev_borrowed": false,
-   "webdev_html": 1428.0,
-   "webdev_react": 1445.0,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1428.2,
+   "webdev_react": 1444.9,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "gpt-oss-120b (High)",
@@ -1242,12 +1264,12 @@
    "cost_original": 0.37,
    "output_tps": null,
    "release_date": "2026-11-12",
-   "webdev_rating": 1716.1,
+   "webdev_rating": 1714.2,
    "webdev_model": "Gemini 4 Hydrogen (xHigh)",
    "webdev_borrowed": true,
-   "webdev_html": 1704.3,
-   "webdev_react": 1727.9,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1701.1,
+   "webdev_react": 1727.3,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "GPT-6.1 Sol (Medium)",
@@ -1270,12 +1292,12 @@
    "cost_original": 0.38,
    "output_tps": null,
    "release_date": "2026-09-29",
-   "webdev_rating": 1779.8,
+   "webdev_rating": 1780.3,
    "webdev_model": "GPT-6.1 Sol (Max)",
    "webdev_borrowed": true,
-   "webdev_html": 1800.8,
-   "webdev_react": 1758.9,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1799.7,
+   "webdev_react": 1760.9,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "GPT-6.3 Astra (Low)",
@@ -1298,12 +1320,12 @@
    "cost_original": 0.39,
    "output_tps": null,
    "release_date": "2026-12-11",
-   "webdev_rating": 2010.5,
+   "webdev_rating": 2002.3,
    "webdev_model": "GPT-6.3 Astra (Max)",
    "webdev_borrowed": true,
-   "webdev_html": 2038.9,
-   "webdev_react": 1982.1,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 2019.7,
+   "webdev_react": 1984.8,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Qwen4 35B A3B (Low)",
@@ -1326,12 +1348,12 @@
    "cost_original": 0.39,
    "output_tps": null,
    "release_date": "2026-12-04",
-   "webdev_rating": 1573.3,
+   "webdev_rating": 1573.2,
    "webdev_model": "Qwen4-35B-A3B",
    "webdev_borrowed": true,
-   "webdev_html": 1565.7,
+   "webdev_html": 1565.4,
    "webdev_react": 1580.9,
-   "webdev_date": "2026-12-13"
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Muse Spark 1.3 (Max)",
@@ -1354,12 +1376,12 @@
    "cost_original": 2.39,
    "output_tps": null,
    "release_date": "2026-09-02",
-   "webdev_rating": 1657.7,
+   "webdev_rating": 1657.8,
    "webdev_model": "Muse Spark 1.3 (Max)",
    "webdev_borrowed": false,
-   "webdev_html": 1649.0,
-   "webdev_react": 1666.5,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1649.2,
+   "webdev_react": 1666.3,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "GPT-6.1 Terra (Xhigh)",
@@ -1382,12 +1404,12 @@
    "cost_original": 0.4,
    "output_tps": null,
    "release_date": "2026-10-26",
-   "webdev_rating": 1709.4,
+   "webdev_rating": 1710.1,
    "webdev_model": "GPT-6.1 Terra (Max)",
    "webdev_borrowed": true,
-   "webdev_html": 1729.5,
-   "webdev_react": 1689.4,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1731.0,
+   "webdev_react": 1689.3,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "GPT-6.2 Sol (Medium)",
@@ -1410,12 +1432,12 @@
    "cost_original": 0.41,
    "output_tps": null,
    "release_date": "2026-11-17",
-   "webdev_rating": 1799.4,
+   "webdev_rating": 1801.1,
    "webdev_model": "GPT-6.2 Sol (Max)",
    "webdev_borrowed": true,
-   "webdev_html": 1833.3,
-   "webdev_react": 1765.4,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1835.0,
+   "webdev_react": 1767.1,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Qwen4 35B A3B (High)",
@@ -1438,12 +1460,12 @@
    "cost_original": 0.41,
    "output_tps": null,
    "release_date": "2026-12-04",
-   "webdev_rating": 1573.3,
+   "webdev_rating": 1573.2,
    "webdev_model": "Qwen4-35B-A3B",
    "webdev_borrowed": true,
-   "webdev_html": 1565.7,
+   "webdev_html": 1565.4,
    "webdev_react": 1580.9,
-   "webdev_date": "2026-12-13"
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "DeepSeek V4.1 Flash 1017 (Non-reasoning)",
@@ -1466,12 +1488,12 @@
    "cost_original": 0.43,
    "output_tps": null,
    "release_date": "2026-10-17",
-   "webdev_rating": 1674.7,
+   "webdev_rating": 1675.0,
    "webdev_model": "DeepSeek-V4.1-Flash-20261017 (Max)",
    "webdev_borrowed": true,
    "webdev_html": 1678.2,
-   "webdev_react": 1671.2,
-   "webdev_date": "2026-12-13"
+   "webdev_react": 1671.9,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Claude Haiku 5.5 (High)",
@@ -1494,12 +1516,12 @@
    "cost_original": 0.66,
    "output_tps": null,
    "release_date": "2026-10-07",
-   "webdev_rating": 1593.0,
+   "webdev_rating": 1594.2,
    "webdev_model": "Claude Haiku 5.5 (High)",
    "webdev_borrowed": false,
-   "webdev_html": 1567.0,
-   "webdev_react": 1619.1,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1569.9,
+   "webdev_react": 1618.6,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Agnes 2.5 Pro Theta",
@@ -1544,12 +1566,12 @@
    "cost_original": 0.46,
    "output_tps": null,
    "release_date": "2026-10-17",
-   "webdev_rating": 1674.7,
+   "webdev_rating": 1675.0,
    "webdev_model": "DeepSeek-V4.1-Flash-20261017 (Max)",
    "webdev_borrowed": true,
    "webdev_html": 1678.2,
-   "webdev_react": 1671.2,
-   "webdev_date": "2026-12-13"
+   "webdev_react": 1671.9,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Claude Sonnet 5.5 (Low, Default Fallback)",
@@ -1572,12 +1594,12 @@
    "cost_original": 0.51,
    "output_tps": null,
    "release_date": "2026-09-28",
-   "webdev_rating": 1785.0,
+   "webdev_rating": 1785.4,
    "webdev_model": "Claude Sonnet 5.5 (xHigh)",
    "webdev_borrowed": true,
-   "webdev_html": 1747.9,
-   "webdev_react": 1822.0,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1747.8,
+   "webdev_react": 1822.9,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Nemotron 3.5 Super VL",
@@ -1644,12 +1666,12 @@
    "cost_original": 0.55,
    "output_tps": null,
    "release_date": "2026-12-04",
-   "webdev_rating": 1573.3,
+   "webdev_rating": 1573.2,
    "webdev_model": "Qwen4-35B-A3B",
    "webdev_borrowed": true,
-   "webdev_html": 1565.7,
+   "webdev_html": 1565.4,
    "webdev_react": 1580.9,
-   "webdev_date": "2026-12-13"
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "GPT-6.2 Sol (High)",
@@ -1672,12 +1694,12 @@
    "cost_original": 0.56,
    "output_tps": null,
    "release_date": "2026-11-17",
-   "webdev_rating": 1799.4,
+   "webdev_rating": 1801.1,
    "webdev_model": "GPT-6.2 Sol (Max)",
    "webdev_borrowed": true,
-   "webdev_html": 1833.3,
-   "webdev_react": 1765.4,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1835.0,
+   "webdev_react": 1767.1,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Inkling 2 Mini",
@@ -1700,12 +1722,12 @@
    "cost_original": 0.59,
    "output_tps": null,
    "release_date": "2026-11-20",
-   "webdev_rating": 1559.5,
+   "webdev_rating": 1556.2,
    "webdev_model": "Inkling 2 Mini",
    "webdev_borrowed": false,
-   "webdev_html": 1549.3,
-   "webdev_react": 1569.7,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1543.0,
+   "webdev_react": 1569.4,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "DeepSeek V4.1 Flash 1017 (Max)",
@@ -1728,12 +1750,12 @@
    "cost_original": 0.6,
    "output_tps": null,
    "release_date": "2026-10-17",
-   "webdev_rating": 1674.7,
+   "webdev_rating": 1675.0,
    "webdev_model": "DeepSeek-V4.1-Flash-20261017 (Max)",
    "webdev_borrowed": false,
    "webdev_html": 1678.2,
-   "webdev_react": 1671.2,
-   "webdev_date": "2026-12-13"
+   "webdev_react": 1671.9,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Kimi K3.1 Pro",
@@ -1756,12 +1778,12 @@
    "cost_original": 3.68,
    "output_tps": null,
    "release_date": "2026-10-23",
-   "webdev_rating": 1686.3,
+   "webdev_rating": 1686.4,
    "webdev_model": "Kimi K3.1 Pro (Max)",
    "webdev_borrowed": false,
-   "webdev_html": 1675.6,
-   "webdev_react": 1696.9,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1674.6,
+   "webdev_react": 1698.2,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Inkling (High)",
@@ -1784,12 +1806,12 @@
    "cost_original": 0.62,
    "output_tps": null,
    "release_date": "2026-07-15",
-   "webdev_rating": 1403.4,
+   "webdev_rating": 1403.5,
    "webdev_model": "Inkling",
    "webdev_borrowed": true,
-   "webdev_html": 1402.4,
-   "webdev_react": 1404.4,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1402.7,
+   "webdev_react": 1404.3,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "GPT-6.1 Sol (High)",
@@ -1812,12 +1834,12 @@
    "cost_original": 0.64,
    "output_tps": null,
    "release_date": "2026-09-29",
-   "webdev_rating": 1779.8,
+   "webdev_rating": 1780.3,
    "webdev_model": "GPT-6.1 Sol (Max)",
    "webdev_borrowed": true,
-   "webdev_html": 1800.8,
-   "webdev_react": 1758.9,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1799.7,
+   "webdev_react": 1760.9,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "GPT-6.2 Sol (Xhigh)",
@@ -1840,12 +1862,12 @@
    "cost_original": 0.65,
    "output_tps": null,
    "release_date": "2026-11-17",
-   "webdev_rating": 1799.4,
+   "webdev_rating": 1801.1,
    "webdev_model": "GPT-6.2 Sol (Max)",
    "webdev_borrowed": true,
-   "webdev_html": 1833.3,
-   "webdev_react": 1765.4,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1835.0,
+   "webdev_react": 1767.1,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Qwen4 35B A3B (Non-reasoning)",
@@ -1868,12 +1890,12 @@
    "cost_original": 0.65,
    "output_tps": null,
    "release_date": "2026-12-04",
-   "webdev_rating": 1573.3,
+   "webdev_rating": 1573.2,
    "webdev_model": "Qwen4-35B-A3B",
    "webdev_borrowed": true,
-   "webdev_html": 1565.7,
+   "webdev_html": 1565.4,
    "webdev_react": 1580.9,
-   "webdev_date": "2026-12-13"
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "GPT-6.2 Astra (Low)",
@@ -1896,12 +1918,12 @@
    "cost_original": 0.66,
    "output_tps": null,
    "release_date": "2026-11-17",
-   "webdev_rating": 1817.1,
+   "webdev_rating": 1821.1,
    "webdev_model": "GPT-6.2 Astra (Max)",
    "webdev_borrowed": true,
-   "webdev_html": 1854.0,
-   "webdev_react": 1780.2,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1860.3,
+   "webdev_react": 1781.9,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Gemini 3.5 Flash-Lite",
@@ -1924,12 +1946,12 @@
    "cost_original": 0.69,
    "output_tps": null,
    "release_date": "2026-07-21",
-   "webdev_rating": 1409.3,
+   "webdev_rating": 1410.9,
    "webdev_model": "Gemini 3.5 Flash-Lite",
    "webdev_borrowed": false,
    "webdev_html": null,
-   "webdev_react": 1409.3,
-   "webdev_date": "2026-12-13"
+   "webdev_react": 1410.9,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Claude Haiku 5.5 (Xhigh)",
@@ -1952,12 +1974,12 @@
    "cost_original": 1.09,
    "output_tps": null,
    "release_date": "2026-10-07",
-   "webdev_rating": 1593.0,
+   "webdev_rating": 1594.2,
    "webdev_model": "Claude Haiku 5.5 (High)",
    "webdev_borrowed": true,
-   "webdev_html": 1567.0,
-   "webdev_react": 1619.1,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1569.9,
+   "webdev_react": 1618.6,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Apodex 1.1",
@@ -2024,12 +2046,12 @@
    "cost_original": 0.78,
    "output_tps": null,
    "release_date": "2026-09-28",
-   "webdev_rating": 1785.0,
+   "webdev_rating": 1785.4,
    "webdev_model": "Claude Sonnet 5.5 (xHigh)",
    "webdev_borrowed": true,
-   "webdev_html": 1747.9,
-   "webdev_react": 1822.0,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1747.8,
+   "webdev_react": 1822.9,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Gemini 4 Hydrogen (Medium)",
@@ -2052,12 +2074,12 @@
    "cost_original": 0.8,
    "output_tps": null,
    "release_date": "2026-11-12",
-   "webdev_rating": 1716.1,
+   "webdev_rating": 1714.2,
    "webdev_model": "Gemini 4 Hydrogen (xHigh)",
    "webdev_borrowed": true,
-   "webdev_html": 1704.3,
-   "webdev_react": 1727.9,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1701.1,
+   "webdev_react": 1727.3,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "DeepSeek V4 Pro 0813 (High)",
@@ -2080,12 +2102,12 @@
    "cost_original": 0.85,
    "output_tps": null,
    "release_date": "2026-08-13",
-   "webdev_rating": 1575.8,
+   "webdev_rating": 1575.9,
    "webdev_model": "DeepSeek-V4-Pro (High, 20260813)",
    "webdev_borrowed": false,
-   "webdev_html": 1565.5,
-   "webdev_react": 1586.1,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1565.6,
+   "webdev_react": 1586.2,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "GPT-6.1 Sol (Xhigh)",
@@ -2108,12 +2130,12 @@
    "cost_original": 0.85,
    "output_tps": null,
    "release_date": "2026-09-29",
-   "webdev_rating": 1779.8,
+   "webdev_rating": 1780.3,
    "webdev_model": "GPT-6.1 Sol (Max)",
    "webdev_borrowed": true,
-   "webdev_html": 1800.8,
-   "webdev_react": 1758.9,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1799.7,
+   "webdev_react": 1760.9,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Gemini 4 Neon (Low)",
@@ -2136,12 +2158,12 @@
    "cost_original": 0.88,
    "output_tps": null,
    "release_date": "2026-11-18",
-   "webdev_rating": 1768.8,
+   "webdev_rating": 1767.4,
    "webdev_model": "Gemini 4 Neon (xHigh)",
    "webdev_borrowed": true,
-   "webdev_html": 1745.4,
-   "webdev_react": 1792.3,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1741.2,
+   "webdev_react": 1793.5,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "MiniMax-M4 (Low)",
@@ -2164,12 +2186,12 @@
    "cost_original": 1.32,
    "output_tps": null,
    "release_date": "2026-12-03",
-   "webdev_rating": 1749.4,
+   "webdev_rating": 1748.8,
    "webdev_model": "MiniMax-M4",
    "webdev_borrowed": true,
-   "webdev_html": 1730.0,
-   "webdev_react": 1768.8,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1729.3,
+   "webdev_react": 1768.3,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "MiniMax-M4 (Medium)",
@@ -2192,12 +2214,12 @@
    "cost_original": 1.43,
    "output_tps": null,
    "release_date": "2026-12-03",
-   "webdev_rating": 1749.4,
+   "webdev_rating": 1748.8,
    "webdev_model": "MiniMax-M4",
    "webdev_borrowed": true,
-   "webdev_html": 1730.0,
-   "webdev_react": 1768.8,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1729.3,
+   "webdev_react": 1768.3,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "GPT-6.1 Terra (Max)",
@@ -2220,12 +2242,12 @@
    "cost_original": 0.96,
    "output_tps": null,
    "release_date": "2026-10-26",
-   "webdev_rating": 1709.4,
+   "webdev_rating": 1710.1,
    "webdev_model": "GPT-6.1 Terra (Max)",
    "webdev_borrowed": false,
-   "webdev_html": 1729.5,
-   "webdev_react": 1689.4,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1731.0,
+   "webdev_react": 1689.3,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Claude Opus 5.5 (Low, Default Fallback)",
@@ -2248,12 +2270,12 @@
    "cost_original": 0.98,
    "output_tps": null,
    "release_date": "2026-09-22",
-   "webdev_rating": 1823.1,
+   "webdev_rating": 1823.6,
    "webdev_model": "Claude Opus 5.5 (Max)",
    "webdev_borrowed": true,
-   "webdev_html": 1777.0,
-   "webdev_react": 1869.2,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1776.9,
+   "webdev_react": 1870.3,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "DeepSeek V4 Pro 0813 (Non-reasoning)",
@@ -2276,12 +2298,12 @@
    "cost_original": 0.98,
    "output_tps": null,
    "release_date": "2026-08-13",
-   "webdev_rating": 1575.8,
+   "webdev_rating": 1575.9,
    "webdev_model": "DeepSeek-V4-Pro (High, 20260813)",
    "webdev_borrowed": true,
-   "webdev_html": 1565.5,
-   "webdev_react": 1586.1,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1565.6,
+   "webdev_react": 1586.2,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "GPT-6.2 Sol (Max)",
@@ -2304,12 +2326,12 @@
    "cost_original": 1.01,
    "output_tps": null,
    "release_date": "2026-11-17",
-   "webdev_rating": 1799.4,
+   "webdev_rating": 1801.1,
    "webdev_model": "GPT-6.2 Sol (Max)",
    "webdev_borrowed": false,
-   "webdev_html": 1833.3,
-   "webdev_react": 1765.4,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1835.0,
+   "webdev_react": 1767.1,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "GPT-6.3 Astra (Medium)",
@@ -2332,12 +2354,12 @@
    "cost_original": 1.01,
    "output_tps": null,
    "release_date": "2026-12-11",
-   "webdev_rating": 2010.5,
+   "webdev_rating": 2002.3,
    "webdev_model": "GPT-6.3 Astra (Max)",
    "webdev_borrowed": true,
-   "webdev_html": 2038.9,
-   "webdev_react": 1982.1,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 2019.7,
+   "webdev_react": 1984.8,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Solar Mini 4.5",
@@ -2385,9 +2407,9 @@
    "webdev_rating": 1281.1,
    "webdev_model": "Mistral Medium 3.5",
    "webdev_borrowed": false,
-   "webdev_html": 1310.4,
-   "webdev_react": 1251.8,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1310.5,
+   "webdev_react": 1251.7,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "MiniMax-M4 (High)",
@@ -2410,12 +2432,12 @@
    "cost_original": 1.57,
    "output_tps": null,
    "release_date": "2026-12-03",
-   "webdev_rating": 1749.4,
+   "webdev_rating": 1748.8,
    "webdev_model": "MiniMax-M4",
    "webdev_borrowed": true,
-   "webdev_html": 1730.0,
-   "webdev_react": 1768.8,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1729.3,
+   "webdev_react": 1768.3,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "ERNIE 5.5 Flash Preview",
@@ -2438,12 +2460,12 @@
    "cost_original": 1.14,
    "output_tps": null,
    "release_date": "2026-11-23",
-   "webdev_rating": 1587.6,
+   "webdev_rating": 1587.9,
    "webdev_model": "Ernie 5.5 Flash Preview",
    "webdev_borrowed": false,
-   "webdev_html": 1543.2,
-   "webdev_react": 1632.0,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1543.5,
+   "webdev_react": 1632.4,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "MiniMax-M4 (Max)",
@@ -2466,12 +2488,12 @@
    "cost_original": 1.74,
    "output_tps": null,
    "release_date": "2026-12-03",
-   "webdev_rating": 1749.4,
+   "webdev_rating": 1748.8,
    "webdev_model": "MiniMax-M4",
    "webdev_borrowed": true,
-   "webdev_html": 1730.0,
-   "webdev_react": 1768.8,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1729.3,
+   "webdev_react": 1768.3,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Inkling 2 Small",
@@ -2494,12 +2516,12 @@
    "cost_original": 1.18,
    "output_tps": null,
    "release_date": "2026-11-05",
-   "webdev_rating": 1638.3,
+   "webdev_rating": 1638.4,
    "webdev_model": "Inkling 2 Small",
    "webdev_borrowed": false,
-   "webdev_html": 1624.6,
-   "webdev_react": 1652.0,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1625.0,
+   "webdev_react": 1651.8,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "MiniMax-M4 (Xhigh)",
@@ -2522,12 +2544,12 @@
    "cost_original": 1.81,
    "output_tps": null,
    "release_date": "2026-12-03",
-   "webdev_rating": 1749.4,
+   "webdev_rating": 1748.8,
    "webdev_model": "MiniMax-M4",
    "webdev_borrowed": true,
-   "webdev_html": 1730.0,
-   "webdev_react": 1768.8,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1729.3,
+   "webdev_react": 1768.3,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Claude Haiku 5.5 (Max)",
@@ -2550,12 +2572,12 @@
    "cost_original": 1.87,
    "output_tps": null,
    "release_date": "2026-10-07",
-   "webdev_rating": 1593.0,
+   "webdev_rating": 1594.2,
    "webdev_model": "Claude Haiku 5.5 (High)",
    "webdev_borrowed": true,
-   "webdev_html": 1567.0,
-   "webdev_react": 1619.1,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1569.9,
+   "webdev_react": 1618.6,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Solar Pro 4",
@@ -2578,12 +2600,12 @@
    "cost_original": 1.33,
    "output_tps": null,
    "release_date": "2026-08-06",
-   "webdev_rating": 1365.7,
+   "webdev_rating": 1366.1,
    "webdev_model": "Solar Pro 4",
    "webdev_borrowed": false,
-   "webdev_html": 1371.9,
-   "webdev_react": 1359.4,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1372.0,
+   "webdev_react": 1360.2,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Inkling (Xhigh)",
@@ -2606,12 +2628,12 @@
    "cost_original": 1.35,
    "output_tps": null,
    "release_date": "2026-07-15",
-   "webdev_rating": 1403.4,
+   "webdev_rating": 1403.5,
    "webdev_model": "Inkling",
    "webdev_borrowed": true,
-   "webdev_html": 1402.4,
-   "webdev_react": 1404.4,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1402.7,
+   "webdev_react": 1404.3,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Mistral Large 4 (Medium)",
@@ -2634,12 +2656,12 @@
    "cost_original": 1.41,
    "output_tps": null,
    "release_date": "2026-10-29",
-   "webdev_rating": 1569.2,
+   "webdev_rating": 1570.3,
    "webdev_model": "Mistral Large 4",
    "webdev_borrowed": true,
-   "webdev_html": 1557.4,
-   "webdev_react": 1581.0,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1559.4,
+   "webdev_react": 1581.2,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "GPT-6.1 Sol (Max)",
@@ -2662,12 +2684,12 @@
    "cost_original": 1.46,
    "output_tps": null,
    "release_date": "2026-09-29",
-   "webdev_rating": 1779.8,
+   "webdev_rating": 1780.3,
    "webdev_model": "GPT-6.1 Sol (Max)",
    "webdev_borrowed": false,
-   "webdev_html": 1800.8,
-   "webdev_react": 1758.9,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1799.7,
+   "webdev_react": 1760.9,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "GPT-6 Astra (Low)",
@@ -2690,12 +2712,12 @@
    "cost_original": 1.54,
    "output_tps": null,
    "release_date": "2026-09-03",
-   "webdev_rating": 1787.4,
+   "webdev_rating": 1788.1,
    "webdev_model": "GPT-6 Astra (Max)",
    "webdev_borrowed": true,
-   "webdev_html": 1798.5,
-   "webdev_react": 1776.2,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1799.2,
+   "webdev_react": 1777.0,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Kimi K3 (Low)",
@@ -2718,12 +2740,12 @@
    "cost_original": 2.37,
    "output_tps": null,
    "release_date": "2026-07-16",
-   "webdev_rating": 1658.3,
+   "webdev_rating": 1658.7,
    "webdev_model": "Kimi K3 (Max)",
    "webdev_borrowed": true,
-   "webdev_html": 1642.3,
-   "webdev_react": 1674.3,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1643.0,
+   "webdev_react": 1674.4,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "GPT-6.2 Astra (Medium)",
@@ -2746,12 +2768,12 @@
    "cost_original": 1.62,
    "output_tps": null,
    "release_date": "2026-11-17",
-   "webdev_rating": 1817.1,
+   "webdev_rating": 1821.1,
    "webdev_model": "GPT-6.2 Astra (Max)",
    "webdev_borrowed": true,
-   "webdev_html": 1854.0,
-   "webdev_react": 1780.2,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1860.3,
+   "webdev_react": 1781.9,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Claude Sonnet 5.5 (High, Default Fallback)",
@@ -2774,12 +2796,12 @@
    "cost_original": 1.64,
    "output_tps": null,
    "release_date": "2026-09-28",
-   "webdev_rating": 1731.2,
+   "webdev_rating": 1731.3,
    "webdev_model": "Claude Sonnet 5.5 (High)",
    "webdev_borrowed": false,
-   "webdev_html": 1713.7,
-   "webdev_react": 1748.8,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1714.2,
+   "webdev_react": 1748.4,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Amazon Ergo",
@@ -2824,12 +2846,12 @@
    "cost_original": 1.77,
    "output_tps": null,
    "release_date": "2026-08-13",
-   "webdev_rating": 1575.8,
+   "webdev_rating": 1575.9,
    "webdev_model": "DeepSeek-V4-Pro (High, 20260813)",
    "webdev_borrowed": true,
-   "webdev_html": 1565.5,
-   "webdev_react": 1586.1,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1565.6,
+   "webdev_react": 1586.2,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Muse Spark Open (Xhigh)",
@@ -2852,12 +2874,12 @@
    "cost_original": 1.77,
    "output_tps": null,
    "release_date": "2026-10-15",
-   "webdev_rating": 1504.1,
+   "webdev_rating": 1502.4,
    "webdev_model": "Muse Spark Open (Max)",
    "webdev_borrowed": true,
-   "webdev_html": 1487.9,
-   "webdev_react": 1520.2,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1485.0,
+   "webdev_react": 1519.7,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "GLM-5.4 (Low)",
@@ -2880,12 +2902,12 @@
    "cost_original": 2.71,
    "output_tps": null,
    "release_date": "2026-12-02",
-   "webdev_rating": 1703.5,
+   "webdev_rating": 1702.6,
    "webdev_model": "GLM-5.4 (Max)",
    "webdev_borrowed": true,
-   "webdev_html": 1664.2,
-   "webdev_react": 1742.8,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1666.3,
+   "webdev_react": 1738.9,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Gemini 4 Hydrogen (High)",
@@ -2908,12 +2930,12 @@
    "cost_original": 1.87,
    "output_tps": null,
    "release_date": "2026-11-12",
-   "webdev_rating": 1716.1,
+   "webdev_rating": 1714.2,
    "webdev_model": "Gemini 4 Hydrogen (xHigh)",
    "webdev_borrowed": true,
-   "webdev_html": 1704.3,
-   "webdev_react": 1727.9,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1701.1,
+   "webdev_react": 1727.3,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Gemini 4 Neon (Medium)",
@@ -2936,12 +2958,12 @@
    "cost_original": 1.9,
    "output_tps": null,
    "release_date": "2026-11-18",
-   "webdev_rating": 1768.8,
+   "webdev_rating": 1767.4,
    "webdev_model": "Gemini 4 Neon (xHigh)",
    "webdev_borrowed": true,
-   "webdev_html": 1745.4,
-   "webdev_react": 1792.3,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1741.2,
+   "webdev_react": 1793.5,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Qwen3.8 27B (Low)",
@@ -2964,12 +2986,12 @@
    "cost_original": 1.91,
    "output_tps": null,
    "release_date": "2026-08-14",
-   "webdev_rating": 1583.5,
+   "webdev_rating": 1583.2,
    "webdev_model": "Qwen3.8-27B",
    "webdev_borrowed": true,
    "webdev_html": 1571.2,
-   "webdev_react": 1595.7,
-   "webdev_date": "2026-12-13"
+   "webdev_react": 1595.3,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "GPT-6.3 Astra (High)",
@@ -2992,12 +3014,12 @@
    "cost_original": 1.95,
    "output_tps": null,
    "release_date": "2026-12-11",
-   "webdev_rating": 2010.5,
+   "webdev_rating": 2002.3,
    "webdev_model": "GPT-6.3 Astra (Max)",
    "webdev_borrowed": true,
-   "webdev_html": 2038.9,
-   "webdev_react": 1982.1,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 2019.7,
+   "webdev_react": 1984.8,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Mistral Large 4 (High)",
@@ -3020,12 +3042,12 @@
    "cost_original": 2.06,
    "output_tps": null,
    "release_date": "2026-10-29",
-   "webdev_rating": 1569.2,
+   "webdev_rating": 1570.3,
    "webdev_model": "Mistral Large 4",
    "webdev_borrowed": true,
-   "webdev_html": 1557.4,
-   "webdev_react": 1581.0,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1559.4,
+   "webdev_react": 1581.2,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "GPT-6.2 Astra (High)",
@@ -3048,12 +3070,12 @@
    "cost_original": 2.07,
    "output_tps": null,
    "release_date": "2026-11-17",
-   "webdev_rating": 1817.1,
+   "webdev_rating": 1821.1,
    "webdev_model": "GPT-6.2 Astra (Max)",
    "webdev_borrowed": true,
-   "webdev_html": 1854.0,
-   "webdev_react": 1780.2,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1860.3,
+   "webdev_react": 1781.9,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Qwen4 Max",
@@ -3076,12 +3098,12 @@
    "cost_original": 3.27,
    "output_tps": null,
    "release_date": "2026-11-16",
-   "webdev_rating": 1758.5,
+   "webdev_rating": 1757.2,
    "webdev_model": "Qwen4-Max (xHigh)",
    "webdev_borrowed": false,
-   "webdev_html": 1746.1,
-   "webdev_react": 1770.8,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1746.4,
+   "webdev_react": 1768.1,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "GLM-5.4 (High)",
@@ -3104,12 +3126,12 @@
    "cost_original": 3.3,
    "output_tps": null,
    "release_date": "2026-12-02",
-   "webdev_rating": 1703.5,
+   "webdev_rating": 1702.6,
    "webdev_model": "GLM-5.4 (Max)",
    "webdev_borrowed": true,
-   "webdev_html": 1664.2,
-   "webdev_react": 1742.8,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1666.3,
+   "webdev_react": 1738.9,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Claude Opus 5.5 (Medium, Default Fallback)",
@@ -3132,12 +3154,12 @@
    "cost_original": 2.45,
    "output_tps": null,
    "release_date": "2026-09-22",
-   "webdev_rating": 1823.1,
+   "webdev_rating": 1823.6,
    "webdev_model": "Claude Opus 5.5 (Max)",
    "webdev_borrowed": true,
-   "webdev_html": 1777.0,
-   "webdev_react": 1869.2,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1776.9,
+   "webdev_react": 1870.3,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Grok 4.7 (Low)",
@@ -3160,12 +3182,12 @@
    "cost_original": 3.72,
    "output_tps": null,
    "release_date": "2026-09-21",
-   "webdev_rating": 1645.1,
+   "webdev_rating": 1645.4,
    "webdev_model": "Grok 4.7 (xHigh)",
    "webdev_borrowed": true,
-   "webdev_html": 1628.5,
-   "webdev_react": 1661.8,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1627.9,
+   "webdev_react": 1662.9,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Nemotron 3 Ultra 550B A55B (Reasoning)",
@@ -3210,12 +3232,12 @@
    "cost_original": 2.51,
    "output_tps": null,
    "release_date": "2026-08-14",
-   "webdev_rating": 1583.5,
+   "webdev_rating": 1583.2,
    "webdev_model": "Qwen3.8-27B",
    "webdev_borrowed": true,
    "webdev_html": 1571.2,
-   "webdev_react": 1595.7,
-   "webdev_date": "2026-12-13"
+   "webdev_react": 1595.3,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "GPT-6.2 Astra (Xhigh)",
@@ -3238,12 +3260,12 @@
    "cost_original": 2.52,
    "output_tps": null,
    "release_date": "2026-11-17",
-   "webdev_rating": 1817.1,
+   "webdev_rating": 1821.1,
    "webdev_model": "GPT-6.2 Astra (Max)",
    "webdev_borrowed": true,
-   "webdev_html": 1854.0,
-   "webdev_react": 1780.2,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1860.3,
+   "webdev_react": 1781.9,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Gemini 3.8 Flash (Medium)",
@@ -3266,12 +3288,12 @@
    "cost_original": 2.61,
    "output_tps": null,
    "release_date": "2026-09-02",
-   "webdev_rating": 1591.9,
+   "webdev_rating": 1591.6,
    "webdev_model": "Gemini 3.8 Flash (High)",
    "webdev_borrowed": true,
-   "webdev_html": 1607.9,
-   "webdev_react": 1575.9,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1607.4,
+   "webdev_react": 1575.7,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "GPT-6.3 Astra (Xhigh)",
@@ -3294,12 +3316,12 @@
    "cost_original": 2.74,
    "output_tps": null,
    "release_date": "2026-12-11",
-   "webdev_rating": 2010.5,
+   "webdev_rating": 2002.3,
    "webdev_model": "GPT-6.3 Astra (Max)",
    "webdev_borrowed": true,
-   "webdev_html": 2038.9,
-   "webdev_react": 1982.1,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 2019.7,
+   "webdev_react": 1984.8,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "GPT-6 Astra (Medium)",
@@ -3322,12 +3344,12 @@
    "cost_original": 3,
    "output_tps": null,
    "release_date": "2026-09-03",
-   "webdev_rating": 1787.4,
+   "webdev_rating": 1788.1,
    "webdev_model": "GPT-6 Astra (Max)",
    "webdev_borrowed": true,
-   "webdev_html": 1798.5,
-   "webdev_react": 1776.2,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1799.2,
+   "webdev_react": 1777.0,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Gemini 3.8 Flash (High)",
@@ -3350,12 +3372,12 @@
    "cost_original": 3.02,
    "output_tps": null,
    "release_date": "2026-09-02",
-   "webdev_rating": 1591.9,
+   "webdev_rating": 1591.6,
    "webdev_model": "Gemini 3.8 Flash (High)",
    "webdev_borrowed": false,
-   "webdev_html": 1607.9,
-   "webdev_react": 1575.9,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1607.4,
+   "webdev_react": 1575.7,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Claude Fable 5.2 (Low, Default Fallback)",
@@ -3378,12 +3400,12 @@
    "cost_original": 3.1,
    "output_tps": null,
    "release_date": "2026-11-09",
-   "webdev_rating": 1830.8,
+   "webdev_rating": 1831.3,
    "webdev_model": "Claude Fable 5.2 (xHigh)",
    "webdev_borrowed": true,
-   "webdev_html": 1782.3,
-   "webdev_react": 1879.2,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1783.5,
+   "webdev_react": 1879.0,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Gemini 4 Hydrogen (Xhigh)",
@@ -3406,12 +3428,12 @@
    "cost_original": 3.16,
    "output_tps": null,
    "release_date": "2026-11-12",
-   "webdev_rating": 1716.1,
+   "webdev_rating": 1714.2,
    "webdev_model": "Gemini 4 Hydrogen (xHigh)",
    "webdev_borrowed": false,
-   "webdev_html": 1704.3,
-   "webdev_react": 1727.9,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1701.1,
+   "webdev_react": 1727.3,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Ling 3.1 Flash 1019",
@@ -3456,12 +3478,12 @@
    "cost_original": 3.28,
    "output_tps": null,
    "release_date": "2026-09-22",
-   "webdev_rating": 1681.6,
+   "webdev_rating": 1681.4,
    "webdev_model": "GPT-6 Sol (Max)",
    "webdev_borrowed": false,
-   "webdev_html": 1687.9,
-   "webdev_react": 1675.4,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1686.4,
+   "webdev_react": 1676.4,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "GLM-5.4 (Max)",
@@ -3484,12 +3506,12 @@
    "cost_original": 5.08,
    "output_tps": null,
    "release_date": "2026-12-02",
-   "webdev_rating": 1703.5,
+   "webdev_rating": 1702.6,
    "webdev_model": "GLM-5.4 (Max)",
    "webdev_borrowed": false,
-   "webdev_html": 1664.2,
-   "webdev_react": 1742.8,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1666.3,
+   "webdev_react": 1738.9,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "GPT-6 Astra (High)",
@@ -3512,12 +3534,12 @@
    "cost_original": 3.45,
    "output_tps": null,
    "release_date": "2026-09-03",
-   "webdev_rating": 1787.4,
+   "webdev_rating": 1788.1,
    "webdev_model": "GPT-6 Astra (Max)",
    "webdev_borrowed": true,
-   "webdev_html": 1798.5,
-   "webdev_react": 1776.2,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1799.2,
+   "webdev_react": 1777.0,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Claude Opus 5.5 (High, Default Fallback)",
@@ -3540,12 +3562,12 @@
    "cost_original": 3.46,
    "output_tps": null,
    "release_date": "2026-09-22",
-   "webdev_rating": 1823.1,
+   "webdev_rating": 1823.6,
    "webdev_model": "Claude Opus 5.5 (Max)",
    "webdev_borrowed": true,
-   "webdev_html": 1777.0,
-   "webdev_react": 1869.2,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1776.9,
+   "webdev_react": 1870.3,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Qwen3.8 27B (Xhigh)",
@@ -3568,12 +3590,12 @@
    "cost_original": 3.53,
    "output_tps": null,
    "release_date": "2026-08-14",
-   "webdev_rating": 1583.5,
+   "webdev_rating": 1583.2,
    "webdev_model": "Qwen3.8-27B",
    "webdev_borrowed": true,
    "webdev_html": 1571.2,
-   "webdev_react": 1595.7,
-   "webdev_date": "2026-12-13"
+   "webdev_react": 1595.3,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Gemini 4 Neon (High)",
@@ -3596,12 +3618,12 @@
    "cost_original": 3.74,
    "output_tps": null,
    "release_date": "2026-11-18",
-   "webdev_rating": 1768.8,
+   "webdev_rating": 1767.4,
    "webdev_model": "Gemini 4 Neon (xHigh)",
    "webdev_borrowed": true,
-   "webdev_html": 1745.4,
-   "webdev_react": 1792.3,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1741.2,
+   "webdev_react": 1793.5,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Claude Fable 5.2 (Medium, Default Fallback)",
@@ -3624,12 +3646,12 @@
    "cost_original": 3.8,
    "output_tps": null,
    "release_date": "2026-11-09",
-   "webdev_rating": 1830.8,
+   "webdev_rating": 1831.3,
    "webdev_model": "Claude Fable 5.2 (xHigh)",
    "webdev_borrowed": true,
-   "webdev_html": 1782.3,
-   "webdev_react": 1879.2,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1783.5,
+   "webdev_react": 1879.0,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "GPT-5.6 Terra (Max)",
@@ -3652,12 +3674,12 @@
    "cost_original": 3.87,
    "output_tps": null,
    "release_date": "2026-07-09",
-   "webdev_rating": 1517.3,
+   "webdev_rating": 1517.2,
    "webdev_model": "GPT-5.6 Terra (xHigh, Codex Harness)",
    "webdev_borrowed": true,
-   "webdev_html": 1523.0,
-   "webdev_react": 1511.7,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1522.9,
+   "webdev_react": 1511.6,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "GPT-6 Astra (Xhigh)",
@@ -3680,12 +3702,12 @@
    "cost_original": 3.91,
    "output_tps": null,
    "release_date": "2026-09-03",
-   "webdev_rating": 1787.4,
+   "webdev_rating": 1788.1,
    "webdev_model": "GPT-6 Astra (Max)",
    "webdev_borrowed": true,
-   "webdev_html": 1798.5,
-   "webdev_react": 1776.2,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1799.2,
+   "webdev_react": 1777.0,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Step 5 Preview",
@@ -3708,12 +3730,12 @@
    "cost_original": 3.94,
    "output_tps": null,
    "release_date": "2026-09-18",
-   "webdev_rating": 1570.6,
+   "webdev_rating": 1571.4,
    "webdev_model": "Step 5 Preview (High)",
    "webdev_borrowed": false,
-   "webdev_html": 1548.5,
-   "webdev_react": 1592.6,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1549.0,
+   "webdev_react": 1593.8,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "GPT-6.2 Astra (Max)",
@@ -3736,12 +3758,12 @@
    "cost_original": 4,
    "output_tps": null,
    "release_date": "2026-11-17",
-   "webdev_rating": 1817.1,
+   "webdev_rating": 1821.1,
    "webdev_model": "GPT-6.2 Astra (Max)",
    "webdev_borrowed": false,
-   "webdev_html": 1854.0,
-   "webdev_react": 1780.2,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1860.3,
+   "webdev_react": 1781.9,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Claude Sonnet 5.5 (Xhigh, Default Fallback)",
@@ -3764,12 +3786,12 @@
    "cost_original": 4.09,
    "output_tps": null,
    "release_date": "2026-09-28",
-   "webdev_rating": 1785.0,
+   "webdev_rating": 1785.4,
    "webdev_model": "Claude Sonnet 5.5 (xHigh)",
    "webdev_borrowed": false,
-   "webdev_html": 1747.9,
-   "webdev_react": 1822.0,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1747.8,
+   "webdev_react": 1822.9,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Mistral Large 4 Preview",
@@ -3814,12 +3836,12 @@
    "cost_original": 4.47,
    "output_tps": null,
    "release_date": "2026-09-01",
-   "webdev_rating": 1737.2,
+   "webdev_rating": 1736.8,
    "webdev_model": "Claude Fable 5.1 (Max)",
    "webdev_borrowed": true,
-   "webdev_html": 1685.0,
-   "webdev_react": 1789.3,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1683.7,
+   "webdev_react": 1789.8,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Muse Wonder (High)",
@@ -3842,12 +3864,12 @@
    "cost_original": 4.56,
    "output_tps": null,
    "release_date": "2026-10-12",
-   "webdev_rating": 1646.1,
+   "webdev_rating": 1646.9,
    "webdev_model": "Muse Wonder (Max)",
    "webdev_borrowed": true,
-   "webdev_html": 1640.5,
-   "webdev_react": 1651.7,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1641.7,
+   "webdev_react": 1652.0,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Qwen3.8 27B (Non-reasoning)",
@@ -3870,12 +3892,12 @@
    "cost_original": 4.63,
    "output_tps": null,
    "release_date": "2026-08-14",
-   "webdev_rating": 1583.5,
+   "webdev_rating": 1583.2,
    "webdev_model": "Qwen3.8-27B",
    "webdev_borrowed": true,
    "webdev_html": 1571.2,
-   "webdev_react": 1595.7,
-   "webdev_date": "2026-12-13"
+   "webdev_react": 1595.3,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Gemini 4 Argon (High)",
@@ -3898,12 +3920,12 @@
    "cost_original": 7.06,
    "output_tps": null,
    "release_date": "2026-09-30",
-   "webdev_rating": 1702.1,
+   "webdev_rating": 1700.7,
    "webdev_model": "Gemini 4 Argon (High)",
    "webdev_borrowed": false,
-   "webdev_html": 1704.7,
-   "webdev_react": 1699.6,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1703.2,
+   "webdev_react": 1698.3,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Claude Fable 5.1 (Medium, Default Fallback)",
@@ -3926,12 +3948,12 @@
    "cost_original": 5.56,
    "output_tps": null,
    "release_date": "2026-09-01",
-   "webdev_rating": 1737.2,
+   "webdev_rating": 1736.8,
    "webdev_model": "Claude Fable 5.1 (Max)",
    "webdev_borrowed": true,
-   "webdev_html": 1685.0,
-   "webdev_react": 1789.3,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1683.7,
+   "webdev_react": 1789.8,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Gemini 4 Argon (Medium)",
@@ -3954,12 +3976,12 @@
    "cost_original": 8.63,
    "output_tps": null,
    "release_date": "2026-09-30",
-   "webdev_rating": 1702.1,
+   "webdev_rating": 1700.7,
    "webdev_model": "Gemini 4 Argon (High)",
    "webdev_borrowed": true,
-   "webdev_html": 1704.7,
-   "webdev_react": 1699.6,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1703.2,
+   "webdev_react": 1698.3,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Claude Opus 5.5 (Xhigh, Default Fallback)",
@@ -3982,12 +4004,12 @@
    "cost_original": 6.05,
    "output_tps": null,
    "release_date": "2026-09-22",
-   "webdev_rating": 1823.1,
+   "webdev_rating": 1823.6,
    "webdev_model": "Claude Opus 5.5 (Max)",
    "webdev_borrowed": true,
-   "webdev_html": 1777.0,
-   "webdev_react": 1869.2,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1776.9,
+   "webdev_react": 1870.3,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "GPT-6.3 Astra (Max)",
@@ -4010,12 +4032,12 @@
    "cost_original": 6.13,
    "output_tps": null,
    "release_date": "2026-12-11",
-   "webdev_rating": 2010.5,
+   "webdev_rating": 2002.3,
    "webdev_model": "GPT-6.3 Astra (Max)",
    "webdev_borrowed": false,
-   "webdev_html": 2038.9,
-   "webdev_react": 1982.1,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 2019.7,
+   "webdev_react": 1984.8,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Grok 4.6 (Xhigh)",
@@ -4038,12 +4060,12 @@
    "cost_original": 6.26,
    "output_tps": null,
    "release_date": "2026-08-12",
-   "webdev_rating": 1615.3,
+   "webdev_rating": 1615.5,
    "webdev_model": "Grok 4.6 (High)",
    "webdev_borrowed": true,
-   "webdev_html": 1597.9,
-   "webdev_react": 1632.7,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1598.5,
+   "webdev_react": 1632.4,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Grok 4.7 (High)",
@@ -4066,12 +4088,12 @@
    "cost_original": 9.39,
    "output_tps": null,
    "release_date": "2026-09-21",
-   "webdev_rating": 1645.1,
+   "webdev_rating": 1645.4,
    "webdev_model": "Grok 4.7 (xHigh)",
    "webdev_borrowed": true,
-   "webdev_html": 1628.5,
-   "webdev_react": 1661.8,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1627.9,
+   "webdev_react": 1662.9,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Gemini 4 Neon (Xhigh)",
@@ -4094,12 +4116,12 @@
    "cost_original": 6.44,
    "output_tps": null,
    "release_date": "2026-11-18",
-   "webdev_rating": 1768.8,
+   "webdev_rating": 1767.4,
    "webdev_model": "Gemini 4 Neon (xHigh)",
    "webdev_borrowed": false,
-   "webdev_html": 1745.4,
-   "webdev_react": 1792.3,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1741.2,
+   "webdev_react": 1793.5,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Gemini 4 Carbon (Medium)",
@@ -4122,12 +4144,12 @@
    "cost_original": 6.59,
    "output_tps": null,
    "release_date": "2026-10-28",
-   "webdev_rating": 1768.6,
+   "webdev_rating": 1770.2,
    "webdev_model": "Gemini 4 Carbon (High)",
    "webdev_borrowed": true,
-   "webdev_html": 1751.1,
-   "webdev_react": 1786.2,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1756.7,
+   "webdev_react": 1783.7,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Qwen3.8 Max (0902)",
@@ -4150,12 +4172,12 @@
    "cost_original": 10.03,
    "output_tps": null,
    "release_date": "2026-09-02",
-   "webdev_rating": 1668.3,
+   "webdev_rating": 1667.9,
    "webdev_model": "Qwen3.8-Max (0902)",
    "webdev_borrowed": false,
-   "webdev_html": 1649.6,
-   "webdev_react": 1687.0,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1649.7,
+   "webdev_react": 1686.2,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Muse Wonder (Max)",
@@ -4178,12 +4200,12 @@
    "cost_original": 6.95,
    "output_tps": null,
    "release_date": "2026-10-12",
-   "webdev_rating": 1646.1,
+   "webdev_rating": 1646.9,
    "webdev_model": "Muse Wonder (Max)",
    "webdev_borrowed": false,
-   "webdev_html": 1640.5,
-   "webdev_react": 1651.7,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1641.7,
+   "webdev_react": 1652.0,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "GPT-6 Astra (Max)",
@@ -4206,12 +4228,12 @@
    "cost_original": 7.09,
    "output_tps": null,
    "release_date": "2026-09-03",
-   "webdev_rating": 1787.4,
+   "webdev_rating": 1788.1,
    "webdev_model": "GPT-6 Astra (Max)",
    "webdev_borrowed": false,
-   "webdev_html": 1798.5,
-   "webdev_react": 1776.2,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1799.2,
+   "webdev_react": 1777.0,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Gemini 4 Carbon (Low)",
@@ -4234,12 +4256,12 @@
    "cost_original": 7.19,
    "output_tps": null,
    "release_date": "2026-10-28",
-   "webdev_rating": 1768.6,
+   "webdev_rating": 1770.2,
    "webdev_model": "Gemini 4 Carbon (High)",
    "webdev_borrowed": true,
-   "webdev_html": 1751.1,
-   "webdev_react": 1786.2,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1756.7,
+   "webdev_react": 1783.7,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Claude Fable 5.1 (High, Default Fallback)",
@@ -4262,12 +4284,12 @@
    "cost_original": 7.54,
    "output_tps": null,
    "release_date": "2026-09-01",
-   "webdev_rating": 1737.2,
+   "webdev_rating": 1736.8,
    "webdev_model": "Claude Fable 5.1 (Max)",
    "webdev_borrowed": true,
-   "webdev_html": 1685.0,
-   "webdev_react": 1789.3,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1683.7,
+   "webdev_react": 1789.8,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Gemini 4 Carbon (High)",
@@ -4290,12 +4312,12 @@
    "cost_original": 7.76,
    "output_tps": null,
    "release_date": "2026-10-28",
-   "webdev_rating": 1768.6,
+   "webdev_rating": 1770.2,
    "webdev_model": "Gemini 4 Carbon (High)",
    "webdev_borrowed": false,
-   "webdev_html": 1751.1,
-   "webdev_react": 1786.2,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1756.7,
+   "webdev_react": 1783.7,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Grok 4.7 (Xhigh)",
@@ -4318,12 +4340,12 @@
    "cost_original": 12.43,
    "output_tps": null,
    "release_date": "2026-09-21",
-   "webdev_rating": 1645.1,
+   "webdev_rating": 1645.4,
    "webdev_model": "Grok 4.7 (xHigh)",
    "webdev_borrowed": false,
-   "webdev_html": 1628.5,
-   "webdev_react": 1661.8,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1627.9,
+   "webdev_react": 1662.9,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Claude Fable 5.2 (High, Default Fallback)",
@@ -4346,12 +4368,12 @@
    "cost_original": 9.08,
    "output_tps": null,
    "release_date": "2026-11-09",
-   "webdev_rating": 1830.8,
+   "webdev_rating": 1831.3,
    "webdev_model": "Claude Fable 5.2 (xHigh)",
    "webdev_borrowed": true,
-   "webdev_html": 1782.3,
-   "webdev_react": 1879.2,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1783.5,
+   "webdev_react": 1879.0,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Claude Sonnet 5.5 (Max, Default Fallback)",
@@ -4374,12 +4396,12 @@
    "cost_original": 10.02,
    "output_tps": null,
    "release_date": "2026-09-28",
-   "webdev_rating": 1785.0,
+   "webdev_rating": 1785.4,
    "webdev_model": "Claude Sonnet 5.5 (xHigh)",
    "webdev_borrowed": true,
-   "webdev_html": 1747.9,
-   "webdev_react": 1822.0,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1747.8,
+   "webdev_react": 1822.9,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Claude Opus 5.5 (Max, Default Fallback)",
@@ -4402,12 +4424,12 @@
    "cost_original": 10.04,
    "output_tps": null,
    "release_date": "2026-09-22",
-   "webdev_rating": 1823.1,
+   "webdev_rating": 1823.6,
    "webdev_model": "Claude Opus 5.5 (Max)",
    "webdev_borrowed": false,
-   "webdev_html": 1777.0,
-   "webdev_react": 1869.2,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1776.9,
+   "webdev_react": 1870.3,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Claude Fable 5.1 (Xhigh, Default Fallback)",
@@ -4430,12 +4452,12 @@
    "cost_original": 10.85,
    "output_tps": null,
    "release_date": "2026-09-01",
-   "webdev_rating": 1737.2,
+   "webdev_rating": 1736.8,
    "webdev_model": "Claude Fable 5.1 (Max)",
    "webdev_borrowed": true,
-   "webdev_html": 1685.0,
-   "webdev_react": 1789.3,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1683.7,
+   "webdev_react": 1789.8,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Claude Opus 5 (Max)",
@@ -4458,12 +4480,12 @@
    "cost_original": 11.82,
    "output_tps": null,
    "release_date": "2026-07-24",
-   "webdev_rating": 1698.0,
+   "webdev_rating": 1697.9,
    "webdev_model": "Claude Opus 5 (Max)",
    "webdev_borrowed": false,
-   "webdev_html": 1682.5,
-   "webdev_react": 1713.6,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1682.7,
+   "webdev_react": 1713.2,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Claude Fable 5.1 (Max, Default Fallback)",
@@ -4486,12 +4508,12 @@
    "cost_original": 12.99,
    "output_tps": null,
    "release_date": "2026-09-01",
-   "webdev_rating": 1737.2,
+   "webdev_rating": 1736.8,
    "webdev_model": "Claude Fable 5.1 (Max)",
    "webdev_borrowed": false,
-   "webdev_html": 1685.0,
-   "webdev_react": 1789.3,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1683.7,
+   "webdev_react": 1789.8,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Claude Fable 5.2 (Xhigh, Default Fallback)",
@@ -4514,12 +4536,12 @@
    "cost_original": 14.83,
    "output_tps": null,
    "release_date": "2026-11-09",
-   "webdev_rating": 1830.8,
+   "webdev_rating": 1831.3,
    "webdev_model": "Claude Fable 5.2 (xHigh)",
    "webdev_borrowed": false,
-   "webdev_html": 1782.3,
-   "webdev_react": 1879.2,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1783.5,
+   "webdev_react": 1879.0,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "GPT-6.3 Astra (Persistent)",
@@ -4542,12 +4564,12 @@
    "cost_original": 18.53,
    "output_tps": null,
    "release_date": "2026-12-11",
-   "webdev_rating": 2010.5,
+   "webdev_rating": 2002.3,
    "webdev_model": "GPT-6.3 Astra (Max)",
    "webdev_borrowed": false,
-   "webdev_html": 2038.9,
-   "webdev_react": 1982.1,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 2019.7,
+   "webdev_react": 1984.8,
+   "webdev_date": "2026-12-15"
   },
   {
    "name": "Claude Fable 5.2 (Max, Default Fallback)",
@@ -4570,12 +4592,12 @@
    "cost_original": 26.54,
    "output_tps": null,
    "release_date": "2026-11-09",
-   "webdev_rating": 1830.8,
+   "webdev_rating": 1831.3,
    "webdev_model": "Claude Fable 5.2 (xHigh)",
    "webdev_borrowed": true,
-   "webdev_html": 1782.3,
-   "webdev_react": 1879.2,
-   "webdev_date": "2026-12-13"
+   "webdev_html": 1783.5,
+   "webdev_react": 1879.0,
+   "webdev_date": "2026-12-15"
   }
  ]
 }
