@@ -148,7 +148,9 @@
       "build_date": "2026-12-16",
       "changes": [
         "AA models added: 1",
-        "WebDev ratings updated: 137"
+        "WebDev ratings updated: 137",
+        "Muse Ember 1.1 limit: none → 60",
+        "None limit: 60 → none"
       ]
     }
   ]
