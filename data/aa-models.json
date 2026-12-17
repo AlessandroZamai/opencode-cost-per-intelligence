@@ -3101,7 +3101,7 @@
    "intelligence_index": null,
    "cost_per_task": null,
    "pricing": {
-    "price_1m_input_tokens": 0.17,
+    "price_1m_input_tokens": 0.15,
     "price_1m_output_tokens": 0.4,
     "price_1m_cache_hit_tokens": 0.14,
     "price_1m_cache_write_tokens": null
