@@ -7940,6 +7940,34 @@
    "release_date": "2025-12-02"
   },
   {
+   "name": "Mistral 5 Flash (Max)",
+   "slug": "mistral-5-0-flash",
+   "intelligence_index": 40,
+   "cost_per_task": 0.83,
+   "pricing": {
+    "price_1m_input_tokens": 0.21,
+    "price_1m_output_tokens": 0.6,
+    "price_1m_cache_hit_tokens": 0.025,
+    "price_1m_cache_write_tokens": null
+   },
+   "median_output_tokens_per_second": null,
+   "release_date": "2026-12-17"
+  },
+  {
+   "name": "Mistral 5 Nano (Max)",
+   "slug": "mistral-5-0-nano",
+   "intelligence_index": 36,
+   "cost_per_task": 0.48,
+   "pricing": {
+    "price_1m_input_tokens": 0.1,
+    "price_1m_output_tokens": 0.3,
+    "price_1m_cache_hit_tokens": 0.0125,
+    "price_1m_cache_write_tokens": null
+   },
+   "median_output_tokens_per_second": null,
+   "release_date": "2026-12-17"
+  },
+  {
    "name": "Mistral 7B Instruct",
    "slug": "mistral-7b-instruct",
    "intelligence_index": null,

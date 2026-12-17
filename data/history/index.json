@@ -152,6 +152,14 @@
         "Muse Ember 1.1 limit: none → 60",
         "None limit: 60 → none"
       ]
+    },
+    {
+      "date": "2026-12-17",
+      "snapshot_date": "2026-12-17",
+      "build_date": "2026-12-17",
+      "changes": [
+        "AA models added: 2"
+      ]
     }
   ]
 }
