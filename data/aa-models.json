@@ -1668,6 +1668,20 @@
    "release_date": "2026-10-17"
   },
   {
+   "name": "DeepSeek V4.1 Flash 1214 (High)",
+   "slug": "deepseek-v4-1-flash-1214-high",
+   "intelligence_index": 39,
+   "cost_per_task": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null,
+    "price_1m_cache_hit_tokens": null,
+    "price_1m_cache_write_tokens": null
+   },
+   "median_output_tokens_per_second": null,
+   "release_date": "2026-12-14"
+  },
+  {
    "name": "DeepSeek V4.1 Flash (Non-reasoning)",
    "slug": "deepseek-v4-1-flash-non-reasoning",
    "intelligence_index": null,
@@ -6600,6 +6614,20 @@
    "slug": "kimi-k3-1-pro",
    "intelligence_index": 47,
    "cost_per_task": 3.68,
+   "pricing": {
+    "price_1m_input_tokens": 2,
+    "price_1m_output_tokens": 10,
+    "price_1m_cache_hit_tokens": 0.2,
+    "price_1m_cache_write_tokens": null
+   },
+   "median_output_tokens_per_second": null,
+   "release_date": "2026-10-23"
+  },
+  {
+   "name": "Kimi K3.1 Pro (High)",
+   "slug": "kimi-k3-1-pro-high",
+   "intelligence_index": null,
+   "cost_per_task": null,
    "pricing": {
     "price_1m_input_tokens": 2,
     "price_1m_output_tokens": 10,
