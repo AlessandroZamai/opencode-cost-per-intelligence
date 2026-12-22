@@ -183,6 +183,15 @@
         "Grok 4.7 cost changed",
         "WebDev ratings updated: 81"
       ]
+    },
+    {
+      "date": "2026-12-22",
+      "snapshot_date": "2026-12-22",
+      "build_date": "2026-12-22",
+      "changes": [
+        "AA models added: 2",
+        "WebDev ratings updated: 2"
+      ]
     }
   ]
 }
