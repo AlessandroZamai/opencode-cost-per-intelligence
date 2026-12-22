@@ -7215,11 +7215,11 @@
    "name": "Ling 3.2 Flash",
    "slug": "ling-3-2-flash",
    "intelligence_index": 29,
-   "cost_per_task": 1.05,
+   "cost_per_task": 4.2,
    "pricing": {
-    "price_1m_input_tokens": 0.075,
-    "price_1m_output_tokens": 0.22,
-    "price_1m_cache_hit_tokens": 0.015,
+    "price_1m_input_tokens": 0.3,
+    "price_1m_output_tokens": 0.9,
+    "price_1m_cache_hit_tokens": 0.06,
     "price_1m_cache_write_tokens": null
    },
    "median_output_tokens_per_second": null,
