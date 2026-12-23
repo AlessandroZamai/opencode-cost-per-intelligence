@@ -11457,7 +11457,7 @@
    "name": "SubQ Savant 1.5",
    "slug": "subq-savant-1-5",
    "intelligence_index": 37,
-   "cost_per_task": 0.89,
+   "cost_per_task": 0.92,
    "pricing": {
     "price_1m_input_tokens": 0.1,
     "price_1m_output_tokens": 0.5,
