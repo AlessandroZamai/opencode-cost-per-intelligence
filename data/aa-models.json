@@ -5140,20 +5140,6 @@
    "release_date": "2026-12-11"
   },
   {
-   "name": "GPT-6.3 Astra (Max, Pre-Release, No Default System Prompt)",
-   "slug": "gpt-6-3-astra-pre-release",
-   "intelligence_index": null,
-   "cost_per_task": null,
-   "pricing": {
-    "price_1m_input_tokens": null,
-    "price_1m_output_tokens": null,
-    "price_1m_cache_hit_tokens": null,
-    "price_1m_cache_write_tokens": null
-   },
-   "median_output_tokens_per_second": null,
-   "release_date": "2026-12-11"
-  },
-  {
    "name": "GPT-6.3 Astra (Xhigh)",
    "slug": "gpt-6-3-astra-xhigh",
    "intelligence_index": 59,
