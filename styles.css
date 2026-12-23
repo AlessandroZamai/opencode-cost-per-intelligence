@@ -335,6 +335,41 @@ h1 .times { color: var(--ghost); font-weight: 400; padding: 0 0.12em; }
 .toggle input:checked { background: rgba(226, 166, 109, 0.18); box-shadow: inset 0 0 0 1px rgba(226, 166, 109, 0.4); }
 .toggle input:checked::after { transform: translateX(11px); background: var(--warm); }
 
+.select-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--faint);
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.select {
+  height: 26px;
+  padding: 0 22px 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background-color: var(--panel-2);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='8' height='5' viewBox='0 0 8 5'><path d='M1 1l3 3 3-3' fill='none' stroke='%2385827a' stroke-width='1.2'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 7px center;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.03em;
+  appearance: none;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 120ms ease;
+}
+
+.select:hover, .select:focus { border-color: var(--line-strong); }
+
+.select option { background: var(--panel-2); color: var(--ink); }
+
 .chart-wrap {
   position: relative;
   height: clamp(420px, 56vh, 700px);
@@ -912,6 +947,8 @@ tr:hover .hide-button,
   .switch.compact .switch-opt { padding: 6px 6px; font-size: 8.5px; }
   .chart-toolbar { align-items: stretch; }
   .chart-toolbar .switch { flex: 1 1 auto; }
+  .chart-toolbar .select-field { flex: 1 1 auto; }
+  .select { flex: 1 1 auto; }
   .chart-wrap { height: 380px; margin-inline: -8px; }
   .chips {
     flex-wrap: nowrap;

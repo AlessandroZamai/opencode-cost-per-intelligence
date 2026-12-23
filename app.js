@@ -17,6 +17,7 @@ const PALETTE = {
 
 const state = {
   filter: 'go',
+  effort: 'all',
   score: 'ii',
   price: 'go',
   discount: true,
@@ -85,6 +86,44 @@ function vendorColor(vendor) {
   return PALETTE[vendor] || PALETTE.Other;
 }
 
+/* ---------- effort variants ---------- */
+
+/* Effort variants share a base name and differ only by a trailing tag:
+   "GPT-6 Luna (High)" is a separate AA measurement of GPT-6 Luna. */
+const EFFORT_RANK = {
+  none: 0, 'non-reasoning': 0, minimal: 1, low: 2, medium: 3, high: 4, xhigh: 5, max: 6,
+  reasoning: -1, thinking: -1
+};
+
+function effortOf(name) {
+  const match = /\(([^)]*)\)\s*$/.exec(String(name || ''));
+  if (!match) return null;
+  const tag = match[1].split(',')[0].trim().toLowerCase();
+  return Object.prototype.hasOwnProperty.call(EFFORT_RANK, tag) ? tag : null;
+}
+
+function effortFamily(name) {
+  const text = String(name || '');
+  return effortOf(text) ? text.replace(/\s*\([^)]*\)\s*$/, '').trim() : text;
+}
+
+function keepHighestEffort(rows) {
+  // Highest is judged per family inside the current view, so each lens keeps
+  // its own best variant. Untagged models are not variants and always stay.
+  const best = new Map();
+  for (const row of rows) {
+    const effort = effortOf(row.name);
+    if (!effort) continue;
+    const family = effortFamily(row.name);
+    const rank = EFFORT_RANK[effort];
+    if (!best.has(family) || rank > best.get(family)) best.set(family, rank);
+  }
+  return rows.filter((row) => {
+    const effort = effortOf(row.name);
+    return !effort || EFFORT_RANK[effort] === best.get(effortFamily(row.name));
+  });
+}
+
 /* ---------- data access ---------- */
 
 function discountAvailable() {
@@ -134,6 +173,10 @@ function sourceRows() {
   else if (state.filter === 'aa') rows = rows.filter((row) => !row.go_model);
   if (state.price === 'original' && state.filter === 'all') {
     rows = rows.filter((row) => !row.go_free);
+  }
+  if (state.effort === 'highest') rows = keepHighestEffort(rows);
+  else if (state.effort !== 'all') {
+    rows = rows.filter((row) => effortOf(row.name) === state.effort);
   }
   return rows;
 }
@@ -269,6 +312,7 @@ function syncScore() {
 function syncControls() {
   setSwitch($('priceSwitch'), state.price === 'go' ? 0 : 1);
   setSwitch($('filterSwitch'), { all: 0, go: 1, aa: 2 }[state.filter]);
+  $('effortSelect').value = state.effort;
   const discountSwitch = $('discountSwitch');
   const reason = state.price === 'original'
     ? 'Discount applies to Go price only'
@@ -1015,6 +1059,10 @@ function wireControls() {
     const button = event.target.closest('[data-filter]');
     if (!button) return;
     state.filter = button.dataset.filter;
+    renderAll();
+  });
+  $('effortSelect').addEventListener('change', (event) => {
+    state.effort = event.target.value;
     renderAll();
   });
   $('scoreSwitch').addEventListener('click', (event) => {

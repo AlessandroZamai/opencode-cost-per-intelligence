@@ -86,6 +86,20 @@
         <button type="button" class="switch-opt is-on" data-filter="go" aria-pressed="true">Go</button>
         <button type="button" class="switch-opt" data-filter="aa" aria-pressed="false">AA provider</button>
       </div>
+      <label class="select-field" title="Effort variants are separate measurements of the same model; pick one level, or keep only each family's highest effort">
+        <span>Effort</span>
+        <select id="effortSelect" class="select" aria-label="Effort filter">
+          <option value="all">All efforts</option>
+          <option value="highest">Highest only</option>
+          <option value="non-reasoning">Non-reasoning</option>
+          <option value="minimal">Minimal</option>
+          <option value="low">Low</option>
+          <option value="medium">Medium</option>
+          <option value="high">High</option>
+          <option value="xhigh">Xhigh</option>
+          <option value="max">Max</option>
+        </select>
+      </label>
       <label class="toggle">
         <input type="checkbox" id="labelsToggle" checked />
         <span>Labels</span>
@@ -143,7 +157,7 @@
 
   <footer class="site-foot">
     <p><strong>Method.</strong> Go cost per task = Artificial Analysis cost per task × $10 ÷ the model's monthly Go allowance, assuming the whole allowance goes to that model. Go models are compared on the allowance-based price; AA-provider models sit at AA list price. <em>Original price</em> is AA's measured cost per task at list token prices; contributor-priced Go variants are converted with the published contributor price ratio. The discount toggle scales Go's price by its per-token price relative to AA's list prices, using a 7:2:1 cache-hit : input : output mix; AA's per-task cost is not discounted by AA.</p>
-    <p>Free tiers have no allowance, so their cost is exactly $0. Log axes cannot show zero, so free models get a narrow lane left of the cheapest paid price, separated by a dashed rule. In the combined view, <em>Original price</em> hides the duplicate free-tier row. Contributor-priced Go models appear twice where AA also lists the standard model: AA's list-price run, and Go's contributor variant scored with the same measured Intelligence Index but converted to contributor token prices.</p>
+    <p>Free tiers have no allowance, so their cost is exactly $0. Log axes cannot show zero, so free models get a narrow lane left of the cheapest paid price, separated by a dashed rule. In the combined view, <em>Original price</em> hides the duplicate free-tier row. Contributor-priced Go models appear twice where AA also lists the standard model: AA's list-price run, and Go's contributor variant scored with the same measured Intelligence Index but converted to contributor token prices. Effort variants are separate AA measurements of one model; the Effort filter narrows to a single level or keeps only each family's highest effort.</p>
     <p><strong>Front-end.</strong> The Front-end tab replaces the Intelligence Index with LMArena's WebDev (Code Arena) rating, the mean of its HTML and React ratings where both are published. In that arena, voters compare working web apps built from the same prompt, which is closer to front-end work than a general benchmark. Arena rows are matched by model family and effort; when the arena has no row for that effort, the family's best rating is shown with an asterisk and kept off the frontier. Models without an arena entry drop out of the front-end view.</p>
     <p class="sources">Sources: <a href="https://artificialanalysis.ai/evaluations/artificial-analysis-intelligence-index">AA Intelligence Index</a> · <a href="https://opencode.ai/inference/go/v1/models">OpenCode Go model list</a> · <a href="https://opencode.ai/console/go">Go plan</a> · <a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset">LMArena WebDev, CC BY 4.0</a>. Static snapshot, rebuilt by a scheduled workflow. Unofficial; not affiliated with OpenCode, SST, Artificial Analysis, or LMArena. Concept after <a href="https://github.com/xhang1108/opencode-cost-per-intelligence">xhang1108/opencode-cost-per-intelligence</a>.</p>
   </footer>
