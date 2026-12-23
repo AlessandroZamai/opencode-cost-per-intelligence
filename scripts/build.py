@@ -139,6 +139,7 @@ WEBDEV_ALIASES = {
     'beam 1.0': 'beam 1.0 501b a23b',
     'step 5': 'step 5 preview',
     'deepseek v4.1 flash 1017': 'deepseek-v4.1-flash-20261017',
+    'deepseek v4.1 flash 1214': 'deepseek-v4.1-flash-20261214',
     'deepseek v4 pro 0813': 'deepseek-v4-pro',
     'tencent hy4': 'hy4',
 }

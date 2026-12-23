@@ -315,7 +315,13 @@
    "cost_go_discounted": 0.048,
    "cost_original": 0.96,
    "output_tps": null,
-   "release_date": "2026-12-14"
+   "release_date": "2026-12-14",
+   "webdev_rating": 1728.1,
+   "webdev_model": "DeepSeek-V4.1-Flash-20261214 (Max)",
+   "webdev_borrowed": true,
+   "webdev_html": 1714.7,
+   "webdev_react": 1741.6,
+   "webdev_date": "2026-12-21"
   },
   {
    "name": "DeepSeek V4.1 Flash 1214 (Max)",
@@ -337,7 +343,13 @@
    "cost_go_discounted": 0.048499999999999995,
    "cost_original": 0.97,
    "output_tps": null,
-   "release_date": "2026-12-14"
+   "release_date": "2026-12-14",
+   "webdev_rating": 1728.1,
+   "webdev_model": "DeepSeek-V4.1-Flash-20261214 (Max)",
+   "webdev_borrowed": false,
+   "webdev_html": 1714.7,
+   "webdev_react": 1741.6,
+   "webdev_date": "2026-12-21"
   },
   {
    "name": "GPT-6 Luna (Non-reasoning)",
