@@ -204,6 +204,24 @@
         "WebDev ratings updated: 2",
         "SubQ Savant 1.5 limit: none → 30"
       ]
+    },
+    {
+      "date": "2026-12-24",
+      "snapshot_date": "2026-12-24",
+      "build_date": "2026-12-24",
+      "changes": [
+        "AA models added: 1",
+        "Muse Ember 1.1 cost changed",
+        "DeepSeek V4.1 Flash 1214 cost changed",
+        "Kimi K3.1 Pro cost changed",
+        "MiniMax M4 cost changed",
+        "Kimi K3.2 Flash cost changed",
+        "Step 5 cost changed",
+        "GLM-5.4 cost changed",
+        "Qwen4 Max cost changed",
+        "Grok 4.7 cost changed",
+        "WebDev ratings updated: 85"
+      ]
     }
   ]
 }
