@@ -2133,7 +2133,7 @@
    "name": "ERNIE 5.5 Flash Preview",
    "slug": "ernie-5-5-flash",
    "intelligence_index": 29,
-   "cost_per_task": 1.15,
+   "cost_per_task": 0.79,
    "pricing": {
     "price_1m_input_tokens": 0.28,
     "price_1m_output_tokens": 1.13,
@@ -3029,7 +3029,7 @@
    "name": "Gemini 4 Neon (Xhigh)",
    "slug": "gemini-4-neon",
    "intelligence_index": 59,
-   "cost_per_task": 7.54,
+   "cost_per_task": 10.81,
    "pricing": {
     "price_1m_input_tokens": 3,
     "price_1m_output_tokens": 15,
@@ -3071,7 +3071,7 @@
    "name": "Gemini 4 Neon (Medium)",
    "slug": "gemini-4-neon-medium",
    "intelligence_index": 51,
-   "cost_per_task": 2.18,
+   "cost_per_task": 3.58,
    "pricing": {
     "price_1m_input_tokens": 3,
     "price_1m_output_tokens": 15,
@@ -3113,7 +3113,7 @@
    "name": "Gemini Helium (Low)",
    "slug": "gemini-helium-low",
    "intelligence_index": 25,
-   "cost_per_task": 0.21,
+   "cost_per_task": 0.27,
    "pricing": {
     "price_1m_input_tokens": 1.5,
     "price_1m_output_tokens": 7.5,
@@ -3141,7 +3141,7 @@
    "name": "Gemini Helium (Minimal)",
    "slug": "gemini-helium-minimal",
    "intelligence_index": 21,
-   "cost_per_task": 0.15,
+   "cost_per_task": 0.18,
    "pricing": {
     "price_1m_input_tokens": 1.5,
     "price_1m_output_tokens": 7.5,
@@ -3659,7 +3659,7 @@
    "name": "GLM-5.3-Flash (Max)",
    "slug": "glm-5-3-flash",
    "intelligence_index": 26,
-   "cost_per_task": 0.81,
+   "cost_per_task": 1.26,
    "pricing": {
     "price_1m_input_tokens": 0.15,
     "price_1m_output_tokens": 0.5,
@@ -3687,7 +3687,7 @@
    "name": "GLM-5.4 (Max)",
    "slug": "glm-5-4",
    "intelligence_index": 37,
-   "cost_per_task": 6.57,
+   "cost_per_task": 9.25,
    "pricing": {
     "price_1m_input_tokens": 1.4,
     "price_1m_output_tokens": 4.4,
@@ -3715,7 +3715,7 @@
    "name": "GLM-5.4 (Low)",
    "slug": "glm-5-4-low",
    "intelligence_index": 27,
-   "cost_per_task": 3.43,
+   "cost_per_task": 8.42,
    "pricing": {
     "price_1m_input_tokens": 1.4,
     "price_1m_output_tokens": 4.4,
@@ -7215,7 +7215,7 @@
    "name": "Ling 3.2 Flash",
    "slug": "ling-3-2-flash",
    "intelligence_index": 30,
-   "cost_per_task": 4.06,
+   "cost_per_task": 6.25,
    "pricing": {
     "price_1m_input_tokens": 0.3,
     "price_1m_output_tokens": 0.9,
@@ -8349,7 +8349,7 @@
    "name": "Mistral Large 4 (High)",
    "slug": "mistral-large-4",
    "intelligence_index": 24,
-   "cost_per_task": 2.77,
+   "cost_per_task": 1.79,
    "pricing": {
     "price_1m_input_tokens": 0.7,
     "price_1m_output_tokens": 2.1,
@@ -8965,7 +8965,7 @@
    "name": "Nemotron 3.5 Super VL",
    "slug": "nemotron-3-5-super-vl",
    "intelligence_index": 13,
-   "cost_per_task": 0.88,
+   "cost_per_task": 0.7,
    "pricing": {
     "price_1m_input_tokens": 0.15,
     "price_1m_output_tokens": 0.5,
@@ -10939,7 +10939,7 @@
    "name": "Qwen4 35B A3B (Xhigh)",
    "slug": "qwen4-35b-a3b",
    "intelligence_index": 24,
-   "cost_per_task": 0.69,
+   "cost_per_task": 0.24,
    "pricing": {
     "price_1m_input_tokens": 0.06,
     "price_1m_output_tokens": 0.36,
@@ -10981,7 +10981,7 @@
    "name": "Qwen4 35B A3B (Non-reasoning)",
    "slug": "qwen4-35b-a3b-non-reasoning",
    "intelligence_index": 14,
-   "cost_per_task": 0.93,
+   "cost_per_task": 0.25,
    "pricing": {
     "price_1m_input_tokens": 0.06,
     "price_1m_output_tokens": 0.36,
@@ -10995,7 +10995,7 @@
    "name": "Qwen4 Max",
    "slug": "qwen4-max",
    "intelligence_index": 39,
-   "cost_per_task": 3.65,
+   "cost_per_task": 2.38,
    "pricing": {
     "price_1m_input_tokens": 1.5,
     "price_1m_output_tokens": 4.5,
@@ -11037,7 +11037,7 @@
    "name": "Beam 1.0",
    "slug": "reflection-beam",
    "intelligence_index": 15,
-   "cost_per_task": 0.5,
+   "cost_per_task": 0.39,
    "pricing": {
     "price_1m_input_tokens": 0.35,
     "price_1m_output_tokens": 1.1,

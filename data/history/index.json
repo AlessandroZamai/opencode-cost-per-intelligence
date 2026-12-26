@@ -222,6 +222,16 @@
         "Grok 4.7 cost changed",
         "WebDev ratings updated: 85"
       ]
+    },
+    {
+      "date": "2026-12-26",
+      "snapshot_date": "2026-12-26",
+      "build_date": "2026-12-26",
+      "changes": [
+        "GLM-5.3-Flash cost changed",
+        "Qwen4 Max cost changed",
+        "GLM-5.4 cost changed"
+      ]
     }
   ]
 }
