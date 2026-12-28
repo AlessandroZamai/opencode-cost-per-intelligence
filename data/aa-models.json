@@ -1766,6 +1766,20 @@
    "release_date": "2026-09-10"
   },
   {
+   "name": "DeepSeek V4.1 Flash (Non-reasoning)",
+   "slug": "deepseek-v4-1-flash-0910-non-reasoning",
+   "intelligence_index": null,
+   "cost_per_task": null,
+   "pricing": {
+    "price_1m_input_tokens": 0.3,
+    "price_1m_output_tokens": 1.2,
+    "price_1m_cache_hit_tokens": 0.0065,
+    "price_1m_cache_write_tokens": null
+   },
+   "median_output_tokens_per_second": null,
+   "release_date": "2026-09-10"
+  },
+  {
    "name": "DeepSeek V4.1 Flash 1017 (Max)",
    "slug": "deepseek-v4-1-flash-1017",
    "intelligence_index": 31,
@@ -1822,18 +1836,18 @@
    "release_date": "2026-12-14"
   },
   {
-   "name": "DeepSeek V4.1 Flash (Non-reasoning)",
-   "slug": "deepseek-v4-1-flash-non-reasoning",
-   "intelligence_index": null,
-   "cost_per_task": null,
+   "name": "DeepSeek V4.1 Flash 1214 (Low)",
+   "slug": "deepseek-v4-1-flash-low",
+   "intelligence_index": 35,
+   "cost_per_task": 0.77,
    "pricing": {
     "price_1m_input_tokens": 0.3,
     "price_1m_output_tokens": 1.2,
-    "price_1m_cache_hit_tokens": 0.0065,
+    "price_1m_cache_hit_tokens": 0.006,
     "price_1m_cache_write_tokens": null
    },
    "median_output_tokens_per_second": null,
-   "release_date": "2026-09-10"
+   "release_date": "2026-12-14"
   },
   {
    "name": "DeepSeek V4 Flash 0731 (Max)",
@@ -3635,7 +3649,7 @@
    "pricing": {
     "price_1m_input_tokens": 1.4,
     "price_1m_output_tokens": 4.4,
-    "price_1m_cache_hit_tokens": 0.23,
+    "price_1m_cache_hit_tokens": 0.26,
     "price_1m_cache_write_tokens": null
    },
    "median_output_tokens_per_second": null,
@@ -6083,8 +6097,8 @@
    "intelligence_index": null,
    "cost_per_task": null,
    "pricing": {
-    "price_1m_input_tokens": 1,
-    "price_1m_output_tokens": 3,
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null,
     "price_1m_cache_hit_tokens": null,
     "price_1m_cache_write_tokens": null
    },
@@ -6097,8 +6111,8 @@
    "intelligence_index": null,
    "cost_per_task": null,
    "pricing": {
-    "price_1m_input_tokens": 1,
-    "price_1m_output_tokens": 3,
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null,
     "price_1m_cache_hit_tokens": null,
     "price_1m_cache_write_tokens": null
    },
@@ -9261,9 +9275,9 @@
    "intelligence_index": null,
    "cost_per_task": null,
    "pricing": {
-    "price_1m_input_tokens": 0.055,
-    "price_1m_output_tokens": 0.22,
-    "price_1m_cache_hit_tokens": 0.045,
+    "price_1m_input_tokens": 0.05,
+    "price_1m_output_tokens": 0.2,
+    "price_1m_cache_hit_tokens": 0.03,
     "price_1m_cache_write_tokens": null
    },
    "median_output_tokens_per_second": null,
@@ -9289,9 +9303,9 @@
    "intelligence_index": null,
    "cost_per_task": null,
    "pricing": {
-    "price_1m_input_tokens": 0.3,
-    "price_1m_output_tokens": 0.9,
-    "price_1m_cache_hit_tokens": 0.075,
+    "price_1m_input_tokens": 0.19,
+    "price_1m_output_tokens": 1.4,
+    "price_1m_cache_hit_tokens": 0.11,
     "price_1m_cache_write_tokens": null
    },
    "median_output_tokens_per_second": null,
@@ -9303,9 +9317,9 @@
    "intelligence_index": null,
    "cost_per_task": null,
    "pricing": {
-    "price_1m_input_tokens": 0.6,
-    "price_1m_output_tokens": 2.4,
-    "price_1m_cache_hit_tokens": 0.12,
+    "price_1m_input_tokens": 0.55,
+    "price_1m_output_tokens": 2.3,
+    "price_1m_cache_hit_tokens": 0.11,
     "price_1m_cache_write_tokens": null
    },
    "median_output_tokens_per_second": null,
@@ -11037,9 +11051,9 @@
    "name": "Beam 1.0",
    "slug": "reflection-beam",
    "intelligence_index": 15,
-   "cost_per_task": 0.39,
+   "cost_per_task": 0.38,
    "pricing": {
-    "price_1m_input_tokens": 0.35,
+    "price_1m_input_tokens": 0.33,
     "price_1m_output_tokens": 1.1,
     "price_1m_cache_hit_tokens": 0.04,
     "price_1m_cache_write_tokens": null
