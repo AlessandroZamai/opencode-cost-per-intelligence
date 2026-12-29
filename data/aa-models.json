@@ -1850,6 +1850,20 @@
    "release_date": "2026-12-14"
   },
   {
+   "name": "DeepSeek V4.1 Flash 1214 (Non-reasoning)",
+   "slug": "deepseek-v4-1-flash-non-reasoning",
+   "intelligence_index": 25,
+   "cost_per_task": 0.72,
+   "pricing": {
+    "price_1m_input_tokens": 0.3,
+    "price_1m_output_tokens": 1.2,
+    "price_1m_cache_hit_tokens": 0.006,
+    "price_1m_cache_write_tokens": null
+   },
+   "median_output_tokens_per_second": null,
+   "release_date": "2026-12-14"
+  },
+  {
    "name": "DeepSeek V4 Flash 0731 (Max)",
    "slug": "deepseek-v4-flash",
    "intelligence_index": null,
@@ -6880,6 +6894,62 @@
    "slug": "kimi-k3-2-flash",
    "intelligence_index": 44,
    "cost_per_task": 1.64,
+   "pricing": {
+    "price_1m_input_tokens": 0.3,
+    "price_1m_output_tokens": 1.2,
+    "price_1m_cache_hit_tokens": 0.006,
+    "price_1m_cache_write_tokens": 0.6
+   },
+   "median_output_tokens_per_second": null,
+   "release_date": "2026-12-21"
+  },
+  {
+   "name": "Kimi K3.2 Flash (High)",
+   "slug": "kimi-k3-2-flash-high",
+   "intelligence_index": 39,
+   "cost_per_task": 0.8,
+   "pricing": {
+    "price_1m_input_tokens": 0.3,
+    "price_1m_output_tokens": 1.2,
+    "price_1m_cache_hit_tokens": 0.006,
+    "price_1m_cache_write_tokens": 0.6
+   },
+   "median_output_tokens_per_second": null,
+   "release_date": "2026-12-21"
+  },
+  {
+   "name": "Kimi K3.2 Flash (Low)",
+   "slug": "kimi-k3-2-flash-low",
+   "intelligence_index": 28,
+   "cost_per_task": 0.35,
+   "pricing": {
+    "price_1m_input_tokens": 0.3,
+    "price_1m_output_tokens": 1.2,
+    "price_1m_cache_hit_tokens": 0.006,
+    "price_1m_cache_write_tokens": 0.6
+   },
+   "median_output_tokens_per_second": null,
+   "release_date": "2026-12-21"
+  },
+  {
+   "name": "Kimi K3.2 Flash (Medium)",
+   "slug": "kimi-k3-2-flash-medium",
+   "intelligence_index": 33,
+   "cost_per_task": 0.59,
+   "pricing": {
+    "price_1m_input_tokens": 0.3,
+    "price_1m_output_tokens": 1.2,
+    "price_1m_cache_hit_tokens": 0.006,
+    "price_1m_cache_write_tokens": 0.6
+   },
+   "median_output_tokens_per_second": null,
+   "release_date": "2026-12-21"
+  },
+  {
+   "name": "Kimi K3.2 Flash (Xhigh)",
+   "slug": "kimi-k3-2-flash-xhigh",
+   "intelligence_index": 41,
+   "cost_per_task": 0.96,
    "pricing": {
     "price_1m_input_tokens": 0.3,
     "price_1m_output_tokens": 1.2,
