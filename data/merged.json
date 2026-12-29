@@ -2600,6 +2600,28 @@
    "webdev_date": "2026-12-28"
   },
   {
+   "name": "Ling 3.3 Flash",
+   "label": "Ling 3.3 Flash",
+   "slug": "ling-3-3-flash",
+   "vendor": "Other",
+   "intelligence_index": 41,
+   "aa_cost_per_task": 4.58,
+   "go_model": null,
+   "go_model_id": null,
+   "go_monthly_limit": null,
+   "go_limited_regions": null,
+   "go_free": false,
+   "go_contributor": false,
+   "go_price_ratio": null,
+   "go_blended_price": null,
+   "aa_blended_price": null,
+   "cost_go": null,
+   "cost_go_discounted": null,
+   "cost_original": 4.58,
+   "output_tps": null,
+   "release_date": "2026-12-25"
+  },
+  {
    "name": "Claude Sonnet 5.5 (Xhigh, Default Fallback)",
    "label": "Claude Sonnet 5.5 (Xhigh, Default Fallback)",
    "slug": "claude-sonnet-5-5-xhigh",

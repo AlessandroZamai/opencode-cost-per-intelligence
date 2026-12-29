@@ -7313,12 +7313,12 @@
    "name": "Ling 3.3 Flash",
    "slug": "ling-3-3-flash",
    "intelligence_index": 41,
-   "cost_per_task": null,
+   "cost_per_task": 4.58,
    "pricing": {
-    "price_1m_input_tokens": null,
-    "price_1m_output_tokens": null,
-    "price_1m_cache_hit_tokens": null,
-    "price_1m_cache_write_tokens": null
+    "price_1m_input_tokens": 0.35,
+    "price_1m_output_tokens": 1.4,
+    "price_1m_cache_hit_tokens": 0.035,
+    "price_1m_cache_write_tokens": 0.35
    },
    "median_output_tokens_per_second": null,
    "release_date": "2026-12-25"
