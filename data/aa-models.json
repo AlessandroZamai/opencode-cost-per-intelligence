@@ -5115,7 +5115,7 @@
    "name": "GPT-6.3 Astra (Max)",
    "slug": "gpt-6-3-astra",
    "intelligence_index": 61,
-   "cost_per_task": 8.71,
+   "cost_per_task": 9.33,
    "pricing": {
     "price_1m_input_tokens": 8,
     "price_1m_output_tokens": 40,
@@ -5129,7 +5129,7 @@
    "name": "GPT-6.3 Astra (High)",
    "slug": "gpt-6-3-astra-high",
    "intelligence_index": 58,
-   "cost_per_task": 2.39,
+   "cost_per_task": 2.4,
    "pricing": {
     "price_1m_input_tokens": 8,
     "price_1m_output_tokens": 40,
@@ -5171,7 +5171,7 @@
    "name": "GPT-6.3 Astra (Persistent)",
    "slug": "gpt-6-3-astra-persistent",
    "intelligence_index": 61,
-   "cost_per_task": 30.53,
+   "cost_per_task": 32.18,
    "pricing": {
     "price_1m_input_tokens": 8,
     "price_1m_output_tokens": 40,
@@ -5185,7 +5185,7 @@
    "name": "GPT-6.3 Astra (Xhigh)",
    "slug": "gpt-6-3-astra-xhigh",
    "intelligence_index": 59,
-   "cost_per_task": 3.38,
+   "cost_per_task": 3.39,
    "pricing": {
     "price_1m_input_tokens": 8,
     "price_1m_output_tokens": 40,
@@ -6893,12 +6893,12 @@
    "name": "Kimi K3.2 Flash (Max)",
    "slug": "kimi-k3-2-flash",
    "intelligence_index": 44,
-   "cost_per_task": 1.64,
+   "cost_per_task": 1.13,
    "pricing": {
     "price_1m_input_tokens": 0.3,
     "price_1m_output_tokens": 1.2,
     "price_1m_cache_hit_tokens": 0.006,
-    "price_1m_cache_write_tokens": 0.6
+    "price_1m_cache_write_tokens": 0.3
    },
    "median_output_tokens_per_second": null,
    "release_date": "2026-12-21"
@@ -6907,12 +6907,12 @@
    "name": "Kimi K3.2 Flash (High)",
    "slug": "kimi-k3-2-flash-high",
    "intelligence_index": 39,
-   "cost_per_task": 0.8,
+   "cost_per_task": 0.55,
    "pricing": {
     "price_1m_input_tokens": 0.3,
     "price_1m_output_tokens": 1.2,
     "price_1m_cache_hit_tokens": 0.006,
-    "price_1m_cache_write_tokens": 0.6
+    "price_1m_cache_write_tokens": 0.3
    },
    "median_output_tokens_per_second": null,
    "release_date": "2026-12-21"
@@ -6921,12 +6921,12 @@
    "name": "Kimi K3.2 Flash (Low)",
    "slug": "kimi-k3-2-flash-low",
    "intelligence_index": 28,
-   "cost_per_task": 0.35,
+   "cost_per_task": 0.24,
    "pricing": {
     "price_1m_input_tokens": 0.3,
     "price_1m_output_tokens": 1.2,
     "price_1m_cache_hit_tokens": 0.006,
-    "price_1m_cache_write_tokens": 0.6
+    "price_1m_cache_write_tokens": 0.3
    },
    "median_output_tokens_per_second": null,
    "release_date": "2026-12-21"
@@ -6935,12 +6935,12 @@
    "name": "Kimi K3.2 Flash (Medium)",
    "slug": "kimi-k3-2-flash-medium",
    "intelligence_index": 33,
-   "cost_per_task": 0.59,
+   "cost_per_task": 0.4,
    "pricing": {
     "price_1m_input_tokens": 0.3,
     "price_1m_output_tokens": 1.2,
     "price_1m_cache_hit_tokens": 0.006,
-    "price_1m_cache_write_tokens": 0.6
+    "price_1m_cache_write_tokens": 0.3
    },
    "median_output_tokens_per_second": null,
    "release_date": "2026-12-21"
@@ -6949,12 +6949,12 @@
    "name": "Kimi K3.2 Flash (Xhigh)",
    "slug": "kimi-k3-2-flash-xhigh",
    "intelligence_index": 41,
-   "cost_per_task": 0.96,
+   "cost_per_task": 0.67,
    "pricing": {
     "price_1m_input_tokens": 0.3,
     "price_1m_output_tokens": 1.2,
     "price_1m_cache_hit_tokens": 0.006,
-    "price_1m_cache_write_tokens": 0.6
+    "price_1m_cache_write_tokens": 0.3
    },
    "median_output_tokens_per_second": null,
    "release_date": "2026-12-21"
@@ -11676,6 +11676,20 @@
    },
    "median_output_tokens_per_second": null,
    "release_date": "2025-01-30"
+  },
+  {
+   "name": "Xing4.1-flash",
+   "slug": "xing4-1-flash",
+   "intelligence_index": 33,
+   "cost_per_task": null,
+   "pricing": {
+    "price_1m_input_tokens": null,
+    "price_1m_output_tokens": null,
+    "price_1m_cache_hit_tokens": null,
+    "price_1m_cache_write_tokens": null
+   },
+   "median_output_tokens_per_second": null,
+   "release_date": "2026-12-30"
   }
  ]
 }

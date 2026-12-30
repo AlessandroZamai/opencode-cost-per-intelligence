@@ -258,6 +258,15 @@
         "WebDev ratings updated: 95",
         "AA models added: 1"
       ]
+    },
+    {
+      "date": "2026-12-30",
+      "snapshot_date": "2026-12-30",
+      "build_date": "2026-12-30",
+      "changes": [
+        "Kimi K3.2 Flash cost changed",
+        "Hy4 limit: 60 → 15"
+      ]
     }
   ]
 }
