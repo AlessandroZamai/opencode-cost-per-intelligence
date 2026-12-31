@@ -267,6 +267,15 @@
         "Kimi K3.2 Flash cost changed",
         "Hy4 limit: 60 → 15"
       ]
+    },
+    {
+      "date": "2026-12-31",
+      "snapshot_date": "2026-12-31",
+      "build_date": "2026-12-31",
+      "changes": [
+        "Grok 4.7 cost changed",
+        "WebDev ratings updated: 99"
+      ]
     }
   ]
 }

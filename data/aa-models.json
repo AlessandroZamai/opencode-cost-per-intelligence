@@ -2959,7 +2959,7 @@
    "name": "Gemini 4 Carbon (High)",
    "slug": "gemini-4-carbon",
    "intelligence_index": 55,
-   "cost_per_task": 8.75,
+   "cost_per_task": 8.74,
    "pricing": {
     "price_1m_input_tokens": 4,
     "price_1m_output_tokens": 20,
@@ -2987,7 +2987,7 @@
    "name": "Gemini 4 Carbon (Medium)",
    "slug": "gemini-4-carbon-medium",
    "intelligence_index": 53,
-   "cost_per_task": 7.45,
+   "cost_per_task": 7.44,
    "pricing": {
     "price_1m_input_tokens": 4,
     "price_1m_output_tokens": 20,
@@ -3001,7 +3001,7 @@
    "name": "Gemini 4 Hydrogen (Xhigh)",
    "slug": "gemini-4-hydrogen",
    "intelligence_index": 51,
-   "cost_per_task": 3.74,
+   "cost_per_task": 3.72,
    "pricing": {
     "price_1m_input_tokens": 1.5,
     "price_1m_output_tokens": 7.5,
@@ -3057,7 +3057,7 @@
    "name": "Gemini 4 Neon (Xhigh)",
    "slug": "gemini-4-neon",
    "intelligence_index": 59,
-   "cost_per_task": 10.81,
+   "cost_per_task": 10.79,
    "pricing": {
     "price_1m_input_tokens": 3,
     "price_1m_output_tokens": 15,
@@ -3113,7 +3113,7 @@
    "name": "Gemini Helium (Xhigh)",
    "slug": "gemini-helium",
    "intelligence_index": 55,
-   "cost_per_task": 3.8,
+   "cost_per_task": 3.78,
    "pricing": {
     "price_1m_input_tokens": 1.5,
     "price_1m_output_tokens": 7.5,
@@ -5983,7 +5983,7 @@
    "name": "Grok 4.7 (Xhigh)",
    "slug": "grok-4-7",
    "intelligence_index": 34,
-   "cost_per_task": 16.07,
+   "cost_per_task": 14.48,
    "pricing": {
     "price_1m_input_tokens": 2,
     "price_1m_output_tokens": 6,
@@ -5997,7 +5997,7 @@
    "name": "Grok 4.7 (High)",
    "slug": "grok-4-7-high",
    "intelligence_index": 34,
-   "cost_per_task": 13.13,
+   "cost_per_task": 11.6,
    "pricing": {
     "price_1m_input_tokens": 2,
     "price_1m_output_tokens": 6,
@@ -6011,7 +6011,7 @@
    "name": "Grok 4.7 (Low)",
    "slug": "grok-4-7-low",
    "intelligence_index": 28,
-   "cost_per_task": 4.38,
+   "cost_per_task": 4.28,
    "pricing": {
     "price_1m_input_tokens": 2,
     "price_1m_output_tokens": 6,
